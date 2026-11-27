@@ -62,6 +62,9 @@ export default function ChatWidget({ lang }: { lang: Lang }) {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [draft, setDraft] = useState('')
   const [waiting, setWaiting] = useState(false)
+  // True after an answer that could not relate the question to the portfolio:
+  // the suggested questions are then offered again.
+  const [needsHelp, setNeedsHelp] = useState(false)
   const logRef = useRef<HTMLDivElement | null>(null)
   const inputRef = useRef<HTMLInputElement | null>(null)
   const launcherRef = useRef<HTMLButtonElement | null>(null)
@@ -90,21 +93,27 @@ export default function ChatWidget({ lang }: { lang: Lang }) {
     setMessages(history)
     setDraft('')
     setWaiting(true)
+    setNeedsHelp(false)
 
     let reply = await askAi(lang, history)
+    let understood = true
     if (reply === null) {
       await new Promise(resolve => window.setTimeout(resolve, LOCAL_ANSWER_DELAY_MS))
-      reply = answerLocally(text, lang)
+      const local = answerLocally(text, lang)
+      reply = local.text
+      understood = local.understood
     }
     if (conversation !== conversationRef.current) return
     setMessages([...history, { role: 'assistant', content: reply }])
     setWaiting(false)
+    setNeedsHelp(!understood)
   }
 
   const reset = () => {
     conversationRef.current += 1
     setMessages([])
     setWaiting(false)
+    setNeedsHelp(false)
     inputRef.current?.focus()
   }
 
@@ -142,7 +151,7 @@ export default function ChatWidget({ lang }: { lang: Lang }) {
                 <span /><span /><span />
               </p>
             )}
-            {messages.length === 0 && (
+            {(messages.length === 0 || needsHelp) && (
               <div className="chat-suggestions">
                 {t.suggestions.map(suggestion => (
                   <button type="button" key={suggestion} onClick={() => void ask(suggestion)}>{suggestion}</button>

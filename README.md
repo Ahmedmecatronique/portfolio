@@ -162,7 +162,7 @@ Il fonctionne de deux façons :
 
 | Mode | Quand | Comment |
 |---|---|---|
-| Réponses intégrées | Par défaut, sans rien configurer | `src/chat/localAnswers.ts` reconnaît le sujet de la question par mots-clés. Gratuit, instantané, rien n'est envoyé à un serveur. |
+| Réponses intégrées | Par défaut, sans rien configurer | `src/chat/localAnswers.ts` reconnaît le sujet de la question par mots-clés (une faute de frappe est tolérée) ; sinon il cherche les mots de la question dans tous les textes du portfolio. Gratuit, instantané, rien n'est envoyé à un serveur. |
 | IA | Si `CHAT_API_KEY` est définie sur Vercel | `api/chat.ts` envoie la question et le contenu du portfolio à un modèle d'IA. Si l'IA ne répond pas, les réponses intégrées prennent le relais. |
 
 ### Activer l'IA (optionnel)

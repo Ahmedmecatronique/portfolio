@@ -1,7 +1,10 @@
 // Offline answer engine of the chatbot: no server and no API key needed.
-// It recognises the subject of a question from keywords (French and English)
-// and builds the answer from the texts of src/i18n.ts, so it can only say what
-// the portfolio says. Used whenever the AI endpoint (api/chat.ts) is not available.
+// 1. It recognises the subject of a question from keywords (French and English,
+//    one typo tolerated) and builds the answer from the texts of src/i18n.ts.
+// 2. When no subject is recognised, it searches every text of the portfolio for
+//    the words of the question and shows the closest passages.
+// It can therefore only say what the portfolio says. Used whenever the AI
+// endpoint (api/chat.ts) is not available.
 import { content, projectInfo } from '../i18n'
 import type { Content, Lang } from '../i18n'
 import { contactInfo } from './profile'
@@ -32,12 +35,50 @@ function parseQuestion(raw: string): Question {
   return { text: ` ${normalized} `, tokens: normalized.split(' ').filter(Boolean) }
 }
 
+// Number of typing mistakes between two words: a letter added, missing, replaced,
+// or two neighbouring letters swapped.
+function editDistance(a: string, b: string): number {
+  let twoRowsUp: number[] = []
+  let previous = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) {
+    const current = [i]
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      current[j] = Math.min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + cost)
+      const swapped = i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]
+      if (swapped) current[j] = Math.min(current[j], twoRowsUp[j - 2] + 1)
+    }
+    twoRowsUp = previous
+    previous = current
+  }
+  return previous[b.length]
+}
+
+// One typo is forgiven in words of 6 letters or more ("experiance", "solidwork").
+// Shorter words are too close to each other for that ("done" is not "drone").
+const MIN_TYPO_LENGTH = 6
+
+function isTypoOf(word: string, target: string): boolean {
+  if (target.length < MIN_TYPO_LENGTH || word[0] !== target[0]) return false
+  if (Math.abs(word.length - target.length) > 1) return false
+  return editDistance(word, target) <= 1
+}
+
+// Same idea for a keyword that is only the start of a word ("competen" in "competances").
+function startsWithTypoOf(token: string, stem: string): boolean {
+  // A shorter form of the keyword is another word, not a typo ("stage" is not "stages").
+  if (stem.length < MIN_TYPO_LENGTH || stem.startsWith(token)) return false
+  return [stem.length - 1, stem.length, stem.length + 1]
+    .some(length => length <= token.length && isTypoOf(token.slice(0, length), stem))
+}
+
 // A keyword matches at the start of a word ("stag" finds "stage" and "stagiaire").
 // Short keywords (< 4 letters) and `exact` ones must match a whole word.
 function mentions(question: Question, keyword: string, exact = false): boolean {
   if (keyword.includes(' ')) return question.text.includes(` ${keyword}${exact ? ' ' : ''}`)
-  if (exact || keyword.length < 4) return question.tokens.includes(keyword)
-  return question.tokens.some(token => token.startsWith(keyword))
+  if (exact) return question.tokens.some(token => token === keyword || isTypoOf(token, keyword))
+  if (keyword.length < 4) return question.tokens.includes(keyword)
+  return question.tokens.some(token => token.startsWith(keyword) || startsWithTypoOf(token, keyword))
 }
 
 const FRENCH_WORDS = new Set(['est', 'il', 'elle', 'quel', 'quelle', 'quels', 'quelles', 'ses', 'son', 'sa', 'les', 'des', 'une', 'pour', 'avec', 'dans', 'comment', 'pourquoi', 'qui', 'que', 'quoi', 'bonjour', 'salut', 'merci', 'stage', 'peut', 'fait', 'sur', 'du', 'de', 'la', 'le', 'un', 'je', 'vous', 'parle', 'langues', 'disponible', 'competences', 'projets', 'formation', 'ou', 'quand', 'et', 'lui'])
@@ -57,6 +98,9 @@ const list = (lines: string[]) => lines.map(line => `• ${line}`).join('\n')
 const say = (lang: Lang, fr: string, en: string) => (lang === 'fr' ? fr : en)
 const colon = (lang: Lang) => (lang === 'fr' ? ' :' : ':')
 const quote = (lang: Lang, text: string) => (lang === 'fr' ? `« ${text} »` : `“${text}”`)
+const firstSentence = (text: string) => text.split(/(?<=\.)\s/)[0]
+// One line that sums Ahmed up, taken from the About section.
+const headline = (c: Content) => `Ahmed Ghfiri — ${firstSentence(c.about.p1)}`
 
 // ---------- Answers built from the portfolio content ----------
 
@@ -120,6 +164,14 @@ const answers = {
     say(lang, 'Ahmed Ghfiri se présente ainsi :', 'Ahmed Ghfiri introduces himself as follows:'),
     quote(lang, `${c.about.p1} ${c.about.p2}`),
     '',
+    `${c.contact.availability}.`,
+  ].join('\n'),
+
+  // "What is his field?", "Il fait quoi ?"
+  domain: (c: Content, lang: Lang) => [
+    headline(c),
+    say(lang, 'Ses domaines :', 'His fields:'),
+    list(c.expertise.items.map(([title]) => title)),
     `${c.contact.availability}.`,
   ].join('\n'),
 
@@ -214,9 +266,14 @@ const answers = {
     `Cette information ne figure pas dans le portfolio, et je préfère ne pas l’inventer. Le plus simple est de poser la question directement à Ahmed : ${contactInfo.email}`,
     `This information is not in the portfolio, and I would rather not make it up. The easiest way is to ask Ahmed directly: ${contactInfo.email}`),
 
-  fallback: (_c: Content, lang: Lang) => say(lang,
-    `Je n’ai pas trouvé de réponse à cette question dans le portfolio. Je peux vous renseigner sur son profil, ses projets, ses compétences, ses stages, sa formation, sa disponibilité ou ses coordonnées. Pour toute autre question, écrivez à Ahmed : ${contactInfo.email}`,
-    `I could not find an answer to this question in the portfolio. I can tell you about his profile, projects, skills, internships, education, availability or contact details. For anything else, write to Ahmed: ${contactInfo.email}`),
+  // Nothing recognised: still say who Ahmed is; the widget then shows the suggested questions.
+  fallback: (c: Content, lang: Lang) => [
+    say(lang, 'Je ne suis pas sûr d’avoir bien compris la question. En bref :', 'I am not sure I understood the question. In short:'),
+    `${headline(c)} ${c.contact.availability}.`,
+    say(lang,
+      `Essayez une des questions ci-dessous, ou écrivez directement à Ahmed : ${contactInfo.email}`,
+      `Try one of the questions below, or write to Ahmed directly: ${contactInfo.email}`),
+  ].join('\n'),
 }
 
 // ---------- Topics: which keywords lead to which answer ----------
@@ -236,24 +293,25 @@ type Topic = {
 }
 
 const topics: Topic[] = [
-  { id: 'unknownSkill', lowPriority: true, keys: ['know', 'connait', 'connaissance', 'maitris', 'sait', 'familiar', 'utilise', 'use', 'capable', 'peut il', 'can he'], answer: answers.unknownSkill },
-  { id: 'greeting', lowPriority: true, keys: ['bonjour', 'bonsoir', 'salut', 'coucou', 'hello', 'hi', 'hey', 'good morning', 'good afternoon'], answer: answers.greeting },
+  { id: 'unknownSkill', lowPriority: true, keys: ['know', 'connait', 'connaissance', 'maitris', 'sait', 'familiar', 'utilise', 'use', 'used', 'using', 'work with', 'travaille avec', 'experience with', 'good at', 'good in', 'bon en', 'fort en'], answer: answers.unknownSkill },
+  { id: 'greeting', lowPriority: true, keys: ['bonjour', 'bonsoir', 'salut', 'coucou', 'hello', 'hi', 'hey', 'slt', 'bjr', 'good morning', 'good afternoon', 'good evening'], answer: answers.greeting },
   { id: 'thanks', lowPriority: true, keys: ['merci', 'thank', 'thx', 'parfait', 'super', 'great', 'perfect'], answer: answers.thanks },
   { id: 'identity', strong: ['qui es tu', 'tu es qui', 'who are you', 'es tu', 'tu es', 'etes vous', 'vous etes', 'are you', 'chatbot', 'un robot', 'a robot', 'un bot', 'a bot', 'un humain', 'a human'], answer: answers.identity },
-  { id: 'notListed', strong: ['salaire', 'salary', 'remuner', 'gratification', 'pretention', 'compensation', 'visa', 'titre de sejour', 'work permit', 'permis de travail', 'quel age', 'how old', 'age', 'teletravail', 'remote', 'nationalit', 'married', 'moyenne', 'gpa', 'notes', 'grades', 'classement', 'ranking', 'religion'], answer: answers.notListed },
+  { id: 'notListed', strong: ['salaire', 'salary', 'remuner', 'gratification', 'pretention', 'compensation', 'visa', 'sponsor', 'titre de sejour', 'work permit', 'permis de travail', 'quel age', 'how old', 'age', 'birth', 'born', 'naissance', 'teletravail', 'remote', 'nationalit', 'married', 'moyenne', 'gpa', 'notes', 'grades', 'classement', 'ranking', 'religion'], answer: answers.notListed },
 
-  { id: 'availability', strong: ['disponib', 'availab', 'pfe'], keys: ['stage', 'stagiaire', 'internship', 'intern', 'fin d etudes', 'final year', 'end of studies', 'quand', 'when', 'start', 'debut', 'commenc', 'duree', 'duration', 'how long', 'combien de temps', 'recherche', 'cherche', 'looking for', 'seeking', 'mobil', 'relocat', 'france', 'alternance', 'apprenti', 'opportunit', 'open to', 'ouvert', 'emploi', 'cdi', 'job', 'full time', 'temps plein'], answer: answers.availability },
-  { id: 'contact', strong: ['contact', 'joindre', 'email', 'mail', 'telephone', 'phone', 'whatsapp', 'linkedin', 'coordonnees', 'reach him', 'get in touch'], keys: ['numero', 'appeler', 'github', 'rendez vous', 'entretien', 'interview', 'meeting'], answer: answers.contact },
-  { id: 'cv', strong: ['cv', 'resume', 'curriculum', 'telecharger', 'download'], answer: answers.cv },
-  { id: 'location', strong: ['habite', 'localis', 'located', 'based', 'ou vit', 'where is he', 'where does he live', 'ville', 'city', 'pays', 'country', 'tunis'], keys: ['location', 'live', 'vit'], answer: answers.location },
-  { id: 'languages', strong: ['langue', 'anglais', 'english', 'francais', 'french', 'arabe', 'arabic', 'bilingu', 'toeic', 'toefl', 'ielts'], keys: ['parle', 'speak', 'language'], answer: answers.languages },
-  { id: 'education', strong: ['esprit', 'iset', 'diplom', 'degree'], keys: ['formation', 'etud', 'study', 'studi', 'ecole', 'school', 'universit', 'licence', 'bachelor', 'education', 'cursus', 'academi', 'graduat', 'lycee', 'baccalaureat', 'bac'], answer: answers.education },
+  { id: 'domain', strong: ['domain', 'field', 'specialit', 'speciali', 'specializ', 'secteur', 'sector', 'metier', 'filiere', 'branche', 'major', 'mecatron', 'mechatron', 'what does he do', 'what he do', 'what is he doing', 'il fait quoi', 'fait il dans la vie', 'fait quoi dans la vie'], answer: answers.domain },
+  { id: 'availability', strong: ['dispo', 'avail', 'avala', 'pfe', 'libre', 'he free', 'free now', 'free to'], keys: ['stage', 'stagiaire', 'internship', 'intern', 'fin d etudes', 'final year', 'end of studies', 'quand', 'when', 'start', 'begin', 'debut', 'commenc', 'join', 'rejoindre', 'integrer', 'duree', 'duration', 'how long', 'combien de temps', 'period', 'mois', 'month', 'recherche', 'cherche', 'looking for', 'seeking', 'mobilit', 'mobile en', 'relocat', 'france', 'alternance', 'apprenti', 'opportunit', 'open to', 'ouvert', 'emploi', 'cdi', 'job', 'full time', 'temps plein'], answer: answers.availability },
+  { id: 'contact', strong: ['contact', 'joindre', 'email', 'mail', 'gmail', 'telephone', 'phone', 'whatsapp', 'linkedin', 'coordonnees', 'reach', 'get in touch'], keys: ['numero', 'number', 'tel', 'appeler', 'call him', 'github', 'rendez vous', 'entretien', 'interview', 'meeting', 'talk to', 'speak to', 'parler avec', 'lui parler', 'lui ecrire', 'ecrire'], answer: answers.contact },
+  { id: 'cv', strong: ['cv', 'c v', 'resume', 'curriculum', 'telecharger', 'download'], answer: answers.cv },
+  { id: 'location', strong: ['habite', 'localis', 'located', 'based', 'ville', 'city', 'pays', 'country', 'tunis', 'he from', 'from where', 'd ou', 'vient il', 'il vient', 'origine', 'live in', 'lives'], keys: ['where is', 'where does', 'ou est', 'ou il', 'ou vit', 'location', 'live', 'vit', 'adresse', 'address'], answer: answers.location },
+  { id: 'languages', strong: ['langue', 'anglais', 'english', 'francais', 'french', 'arabe', 'arabic', 'allemand', 'german', 'espagnol', 'spanish', 'bilingu', 'toeic', 'toefl', 'ielts'], keys: ['parle', 'speak', 'language'], answer: answers.languages },
+  { id: 'education', strong: ['esprit', 'iset', 'diplom', 'degree'], keys: ['formation', 'etud', 'study', 'studi', 'student', 'ecole', 'school', 'universit', 'licence', 'bachelor', 'education', 'cursus', 'academi', 'graduat', 'lycee', 'baccalaureat', 'bac', 'niveau', 'level', 'annee', 'year', 'ingenieur', 'engineer'], answer: answers.education },
   { id: 'certifications', strong: ['certif', 'cswa', 'nvidia', 'onramp'], keys: ['attestation', 'badge', 'mooc'], answer: answers.certifications },
-  { id: 'engagement', strong: ['club', 'ieee', 'associat', 'benevol', 'volunteer', 'extracurricular', 'parascolaire', 'leadership'], keys: ['engagement', 'involve', 'activit', 'communaut', 'community'], answer: answers.engagement },
-  { id: 'strengths', keys: ['pourquoi', 'why', 'atout', 'strength', 'point fort', 'points forts', 'qualit', 'recrut', 'hire', 'embauch', 'valeur ajoutee', 'stand out', 'differenc', 'meilleur', 'best'], answer: answers.strengths },
-  { id: 'profile', keys: ['profil', 'present', 'qui est', 'who is', 'about him', 'about ahmed', 'parle moi', 'tell me about', 'tell me more', 'decri', 'describ', 'introduc', 'en bref', 'summar', 'bio'], answer: answers.profile },
+  { id: 'engagement', strong: ['club', 'ieee', 'associat', 'benevol', 'volunteer', 'extracurricular', 'parascolaire', 'leadership'], keys: ['engagement', 'involve', 'activit', 'communaut', 'community', 'equipe', 'team'], answer: answers.engagement },
+  { id: 'strengths', keys: ['pourquoi', 'why', 'atout', 'strength', 'point fort', 'points forts', 'qualit', 'recrut', 'hire', 'embauch', 'valeur ajoutee', 'stand out', 'differenc', 'meilleur', 'best', 'avantage', 'unique'], answer: answers.strengths },
+  { id: 'profile', keys: ['profil', 'present', 'qui est', 'c est qui', 'who is', 'about him', 'about ahmed', 'parle moi', 'parle de lui', 'tell me more', 'decri', 'describ', 'introduc', 'en bref', 'summar', 'overview', 'apercu', 'bio', 'info', 'savoir plus'], answer: answers.profile },
 
-  { id: 'experience', strong: ['stages', 'internships', 'experiences', 'work experience', 'experience professionnelle'], keys: ['experienc', 'parcours', 'entreprise', 'compan', 'worked', 'travaill', 'professionnel', 'professional', 'background', 'career', 'carriere'], answer: answers.experience },
+  { id: 'experience', strong: ['stages', 'internships', 'experiences', 'work experience', 'experience professionnelle'], keys: ['experienc', 'stage', 'stagiaire', 'internship', 'a fait', 'il fait', 'effectue', 'deja', 'did', 'done', 'has he', 'previous', 'past', 'precedent', 'parcours', 'entreprise', 'compan', 'worked', 'travaill', 'professionnel', 'professional', 'background', 'career', 'carriere'], answer: answers.experience },
   // One topic per employer, e.g. "Technozor" or "STEG": answers with that internship.
   ...content.fr.experience.items.map((item, index): Topic => ({
     id: `company-${index}`,
@@ -268,10 +326,10 @@ const topics: Topic[] = [
   { id: 'fleet', parent: 'projects', strong: ['technozor', 'flotte', 'fleet', 'multi drone', 'sous marin', 'underwater', 'auv'], answer: projectAnswer(PROJECT.fleet) },
   { id: 'irradiation', parent: 'projects', strong: ['coficab', 'irradiation', 'radiation', 'cable'], answer: projectAnswer(PROJECT.irradiation) },
 
-  { id: 'skills', keys: ['competen', 'skill', 'stack', 'technolog', 'outil', 'tool', 'expertise', 'savoir faire', 'technique', 'technical'], answer: answers.skills },
-  { id: 'mechanical', parent: 'skills', keys: ['mecani', 'mechanical', 'cao', 'cad', 'conception', 'simulation', 'fea', 'elements finis', 'finite element', 'structur', 'aerodynam'], answer: domainAnswer(EXPERTISE.mechanical, [STACK.mechanical]) },
-  { id: 'electronics', parent: 'skills', keys: ['electroni', 'embarque', 'embedded', 'hardware', 'pcb', 'firmware', 'microcontr', 'carte', 'board', 'capteur', 'sensor', 'temps reel', 'real time'], answer: domainAnswer(EXPERTISE.electronics, [STACK.electronics]) },
-  { id: 'programming', parent: 'skills', strong: ['langage', 'programming language'], keys: ['programm', 'coding', 'code', 'developp', 'develop', 'software', 'logiciel'], answer: domainAnswer(null, [STACK.programming]) },
+  { id: 'skills', keys: ['competen', 'skil', 'stack', 'technolog', 'outil', 'tool', 'expertise', 'savoir faire', 'sait faire', 'peut faire', 'can do', 'able to', 'capable', 'abilit', 'capacit', 'technique', 'technical'], answer: answers.skills },
+  { id: 'mechanical', parent: 'skills', keys: ['mecani', 'mechanic', 'cao', 'cad', 'conception', 'simulation', 'fea', 'elements finis', 'finite element', 'structur', 'aerodynam', 'usinage', 'machining'], answer: domainAnswer(EXPERTISE.mechanical, [STACK.mechanical]) },
+  { id: 'electronics', parent: 'skills', keys: ['electroni', 'embarque', 'embedded', 'hardware', 'pcb', 'firmware', 'microcontr', 'circuit', 'carte', 'board', 'capteur', 'sensor', 'temps reel', 'real time'], answer: domainAnswer(EXPERTISE.electronics, [STACK.electronics]) },
+  { id: 'programming', parent: 'skills', strong: ['langage', 'programming language'], keys: ['programm', 'coding', 'code', 'coder', 'developp', 'develop', 'software', 'logiciel', 'informatique'], answer: domainAnswer(null, [STACK.programming]) },
   { id: 'protocols', parent: 'skills', keys: ['protocol', 'communication', 'bus'], answer: domainAnswer(null, [STACK.protocols]) },
   { id: 'ai', parent: 'skills', strong: ['intelligence artificielle', 'artificial intelligence', 'deep learning', 'machine learning', 'computer vision', 'vision par ordinateur'], keys: ['ia', 'ai', 'ml', 'vision', 'detection', 'neural', 'neurone'], answer: domainAnswer(EXPERTISE.ai, [STACK.ai]) },
   { id: 'automation', parent: 'skills', keys: ['automat', 'plc', 'industriel', 'industrial'], answer: domainAnswer(EXPERTISE.automation, [STACK.automation]) },
@@ -380,9 +438,123 @@ function toolAnswer(question: Question, c: Content, lang: Lang): string | null {
   ].join('\n')
 }
 
+// ---------- Search in the whole portfolio ----------
+// Safety net for questions no topic recognises: every entry of the portfolio is a
+// passage, and the passages sharing the most (and the rarest) words with the
+// question are shown.
+
+type Passage = { words: string[]; line: Answer; full?: Answer }
+
+// Words that say nothing about the subject of a question.
+const STOP_WORDS = new Set([
+  ...FRENCH_WORDS, ...ENGLISH_WORDS,
+  'au', 'aux', 'ce', 'cet', 'cette', 'ces', 'ca', 'cela', 'on', 'ils', 'elles', 'nous', 'tu', 'moi', 'toi', 'leur', 'ne', 'pas', 'plus', 'tres', 'bien', 'aussi', 'mais', 'donc', 'alors', 'si', 'oui', 'non', 'ont', 'sont', 'etre', 'avoir', 'faire', 'veux', 'veut', 'dire', 'comme', 'par', 'sans', 'chez', 'entre', 'quelque', 'chose', 'savoir',
+  'it', 'was', 'were', 'be', 'been', 'had', 'they', 'your', 'my', 'we', 'whom', 'could', 'would', 'should', 'will', 'some', 'this', 'that', 'these', 'those', 'there', 'more', 'much', 'many', 'not', 'no', 'yes', 'please', 'like', 'get', 'give', 'want', 'need', 'also', 'just', 'as', 'from', 'by', 'to', 'on', 'at', 'or', 'but', 'so', 'if', 'something', 'anything',
+  'ahmed', 'ghfiri',
+])
+
+const wordsOf = (texts: string[]) => [...new Set(normalize(texts.join(' ')).split(' ').filter(word => word.length >= 2 && !STOP_WORDS.has(word)))]
+
+// Same word, same word family ("automation" / "automatisation", "robot" / "robotique"), or one typo.
+function sameWord(a: string, b: string): boolean {
+  if (a === b) return true
+  const shorter = Math.min(a.length, b.length)
+  const sharedStart = Math.max(5, shorter - 3)
+  const sameFamily = shorter >= 5 && Math.abs(a.length - b.length) <= 4 && a.slice(0, sharedStart) === b.slice(0, sharedStart)
+  if (sameFamily) return true
+  return isTypoOf(a, b)
+}
+
+let passageCache: Passage[] | null = null
+
+function passages(): Passage[] {
+  if (passageCache) return passageCache
+  // Passages are searched in both languages, whatever the language of the question.
+  const inBothLanguages = (pick: (c: Content, lang: Lang) => string[]) => wordsOf(LANGS.flatMap(lang => pick(content[lang], lang)))
+
+  passageCache = [
+    ...content.fr.projects.items.map((_, i): Passage => ({
+      words: inBothLanguages((c, lang) => [projectInfo[i].title[lang], c.projects.items[i].subtitle, c.projects.items[i].meta, c.projects.items[i].description, ...c.projects.items[i].tags]),
+      line: (c, lang) => `${say(lang, 'Projet', 'Project')} ${projectInfo[i].title[lang]} — ${c.projects.items[i].subtitle}. ${c.projects.items[i].description}`,
+      full: projectAnswer(i),
+    })),
+    ...content.fr.experience.items.map((_, i): Passage => ({
+      words: inBothLanguages(c => [c.experience.items[i].role, ...c.experience.items[i].meta, c.experience.items[i].desc]),
+      line: (c, lang) => `${say(lang, 'Stage', 'Internship')}${colon(lang)} ${experienceLine(c.experience.items[i])}`,
+    })),
+    ...content.fr.expertise.items.map((_, i): Passage => ({
+      words: inBothLanguages(c => c.expertise.items[i]),
+      line: (c, lang) => `${c.expertise.items[i][0]}${colon(lang)} ${c.expertise.items[i][1]}.`,
+    })),
+    ...content.fr.system.nodes.map((_, i): Passage => ({
+      words: inBothLanguages(c => [c.system.nodes[i].title, c.system.nodes[i].detail, ...c.system.nodes[i].metrics]),
+      line: (c, lang) => `AquaWing, ${say(lang, 'couche', 'layer')} ${quote(lang, c.system.nodes[i].title)}${colon(lang)} ${c.system.nodes[i].detail} (${c.system.nodes[i].metrics.join(', ')})`,
+    })),
+    ...content.fr.education.formationItems.map((_, i): Passage => ({
+      words: inBothLanguages(c => c.education.formationItems[i]),
+      line: (c, lang) => `${c.education.formation}${colon(lang)} ${c.education.formationItems[i][0]} — ${c.education.formationItems[i][1]}. ${c.education.formationItems[i][2]}`,
+    })),
+    ...content.fr.certifications.items.map((_, i): Passage => ({
+      words: inBothLanguages(c => c.certifications.items[i]),
+      line: (c, lang) => {
+        const [date, name, issuer] = c.certifications.items[i]
+        return `Certification${colon(lang)} ${name} — ${issuer} (${date})`
+      },
+    })),
+    ...content.fr.education.engagementItems.map((_, i): Passage => ({
+      words: inBothLanguages(c => c.education.engagementItems[i]),
+      line: (c, lang) => {
+        const [name, period, role] = c.education.engagementItems[i]
+        return `${c.education.engagement}${colon(lang)} ${role} — ${name}${period ? ` (${period})` : ''}`
+      },
+    })),
+    ...content.fr.stack.groups.map((_, i): Passage => ({
+      words: inBothLanguages(c => [c.stack.groups[i].name, ...c.stack.groups[i].tools]),
+      line: (c, lang) => `${c.stack.groups[i].name}${colon(lang)} ${c.stack.groups[i].tools.join(', ')}.`,
+    })),
+    {
+      words: inBothLanguages(c => [c.contact.lead, c.contact.availability, c.contact.location, c.contact.languages]),
+      line: c => `${c.contact.availability}. ${c.contact.location}. ${c.contact.languages}.`,
+      full: answers.availability,
+    },
+  ]
+  return passageCache
+}
+
+const MAX_PASSAGES = 3
+
+function searchPortfolio(question: Question, c: Content, lang: Lang): string | null {
+  const all = passages()
+  // A word found in few passages says more about the subject than a common one.
+  const queryWords = wordsOf([question.tokens.join(' ')])
+    .filter(word => word.length >= 3)
+    .map(word => {
+      const found = all.map(passage => passage.words.some(other => sameWord(word, other)))
+      const count = found.filter(Boolean).length
+      return { found, weight: count ? Math.log(1 + all.length / count) : 0 }
+    })
+
+  const scored = all
+    .map((passage, index) => ({ passage, score: queryWords.reduce((sum, word) => sum + (word.found[index] ? word.weight : 0), 0) }))
+    .filter(match => match.score > 0)
+    .sort((a, b) => b.score - a.score)
+  if (!scored.length) return null
+
+  const best = scored.filter(match => match.score >= scored[0].score * 0.75).slice(0, MAX_PASSAGES)
+  const lead = say(lang, 'Voici ce que j’ai trouvé de plus proche dans le portfolio :', 'Here is the closest match I found in the portfolio:')
+  if (best.length === 1) {
+    const { full, line } = best[0].passage
+    return `${lead}\n${(full ?? line)(c, lang)}`
+  }
+  return `${lead}\n${list(best.map(match => match.passage.line(c, lang)))}`
+}
+
 // ---------- Entry point ----------
 
-export function answerLocally(rawQuestion: string, siteLang: Lang): string {
+/** `understood` is false when the question could not be related to the portfolio at all. */
+export type LocalAnswer = { text: string; understood: boolean }
+
+export function answerLocally(rawQuestion: string, siteLang: Lang): LocalAnswer {
   const question = parseQuestion(rawQuestion)
   const lang = detectLang(question, siteLang)
   const c = content[lang]
@@ -410,8 +582,17 @@ export function answerLocally(rawQuestion: string, siteLang: Lang): string {
     // A question can be about two things ("his skills and his availability?").
     if (second && (second.score === first.score || second.score >= 2)) parts.push(second.topic.answer(c, lang))
   }
-  if (parts.length) return parts.join('\n\n')
+  if (parts.length) return { text: parts.join('\n\n'), understood: true }
+
+  // "Hello", "merci beaucoup": a short message that is only small talk.
+  const politeness = matched.find(match => match.topic.id === 'greeting' || match.topic.id === 'thanks')
+  if (politeness && question.tokens.length <= 4) return { text: politeness.topic.answer(c, lang), understood: true }
+
+  // No topic recognised: look for the words of the question anywhere in the portfolio.
+  const found = searchPortfolio(question, c, lang)
+  if (found) return { text: found, understood: true }
 
   const smallTalk = matched.find(match => match.topic.lowPriority)
-  return (smallTalk?.topic.answer ?? answers.fallback)(c, lang)
+  if (smallTalk) return { text: smallTalk.topic.answer(c, lang), understood: true }
+  return { text: answers.fallback(c, lang), understood: false }
 }
