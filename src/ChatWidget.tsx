@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, KeyboardEvent, ReactNode } from 'react'
 import { MessageCircle, RotateCcw, Send, X } from 'lucide-react'
 import { content, type Lang } from './i18n'
-import { answerLocally } from './chat/localAnswers'
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string }
 
@@ -99,6 +98,9 @@ export default function ChatWidget({ lang }: { lang: Lang }) {
     let understood = true
     if (reply === null) {
       await new Promise(resolve => window.setTimeout(resolve, LOCAL_ANSWER_DELAY_MS))
+      // Loaded on the first question only: the answer engine and its database
+      // stay out of the page's initial download.
+      const { answerLocally } = await import('./chat/localAnswers')
       const local = answerLocally(text, lang)
       reply = local.text
       understood = local.understood

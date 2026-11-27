@@ -70,7 +70,10 @@ systèmes embarqués, robotique, drones et automatisation.
 │   ├── i18n.ts             TOUS les textes du site, en français et en anglais
 │   ├── ChatWidget.tsx      Fenêtre du chatbot (bouton, messages, saisie)
 │   ├── chat/
-│   │   ├── profile.ts      Coordonnées + portfolio en texte, pour le chatbot
+│   │   ├── knowledge/      BASE DE DONNÉES du chatbot : knowledge.fr.md + knowledge.en.md
+│   │   ├── knowledge.ts    Lecture de la base (sections, tableaux, listes)
+│   │   ├── knowledge.generated.ts  Copie de la base, générée automatiquement
+│   │   ├── profile.ts      Coordonnées citées par le chatbot
 │   │   └── localAnswers.ts Réponses intégrées du chatbot (mots-clés → réponse)
 │   ├── SplashScreen.tsx    Intro vidéo « hello »
 │   ├── index.css           Styles, couleurs et tailles (variables dans :root)
@@ -78,6 +81,8 @@ systèmes embarqués, robotique, drones et automatisation.
 ├── vedio/
 │   ├── mov vedio .mp4      Vidéo de l'intro (H.264 720p, optimisée pour le web)
 │   └── intro-poster.jpg    Première image de la vidéo (image de remplacement)
+├── scripts/
+│   └── build-knowledge.mjs Génère knowledge.generated.ts à partir des fichiers .md
 ├── package.json            Dépendances et commandes npm
 └── vite.config.ts          Configuration Vite
 ```
@@ -154,16 +159,34 @@ Le bouton **« Une question ? »** ouvre un assistant qui répond aux recruteurs
 projets, compétences, stages, formation, disponibilité, contact), en français ou en anglais
 selon la langue de la question.
 
-**Il ne dit que ce qui est écrit dans le portfolio.** Ses réponses sont construites à partir
-de `src/i18n.ts` : quand tu modifies un texte du site, l'assistant est à jour tout seul.
-Si la réponse n'y figure pas (salaire, visa, âge…), il le dit et renvoie vers ton e-mail.
+**Il ne dit que ce qui est écrit dans sa base de données**,
+`src/chat/knowledge/knowledge.fr.md` (et sa traduction `knowledge.en.md`, utilisée pour les
+questions en anglais). Si la réponse n'y figure pas (salaire, visa, âge…), il le dit et
+renvoie vers ton e-mail.
+
+### Mettre à jour la base de données
+
+1. Modifie `src/chat/knowledge/knowledge.fr.md`, puis reporte le changement dans
+   `knowledge.en.md` (mêmes sections, même ordre, mêmes numéros).
+2. Lance `npm run build` (ou `npm run dev`) : `knowledge.generated.ts` est régénéré.
+3. `git add .`, `git commit -m "…"`, `git push`.
+
+Ce que l'assistant ne lit jamais dans ces fichiers :
+
+- les champs encore marqués `[À COMPLÉTER]` ou `[À VÉRIFIER]` (`[TO COMPLETE]`, `[TO VERIFY]`) ;
+- les sections 12 (SEO) et 13 (liste « à compléter ») ;
+- les notes écrites en citation `> …` (sauf un vrai témoignage, qui commence par « ou —) ;
+- les lignes « texte → cible » (boutons du site).
+
+Les technologies de la ligne **« non pratiqué »** (section 6) sont annoncées comme non
+pratiquées si un recruteur pose la question.
 
 Il fonctionne de deux façons :
 
 | Mode | Quand | Comment |
 |---|---|---|
-| Réponses intégrées | Par défaut, sans rien configurer | `src/chat/localAnswers.ts` reconnaît le sujet de la question par mots-clés (une faute de frappe est tolérée) ; sinon il cherche les mots de la question dans tous les textes du portfolio. Gratuit, instantané, rien n'est envoyé à un serveur. |
-| IA | Si `CHAT_API_KEY` est définie sur Vercel | `api/chat.ts` envoie la question et le contenu du portfolio à un modèle d'IA. Si l'IA ne répond pas, les réponses intégrées prennent le relais. |
+| Réponses intégrées | Par défaut, sans rien configurer | `src/chat/localAnswers.ts` reconnaît le sujet de la question par mots-clés (une faute de frappe est tolérée) ; sinon il cherche les mots de la question dans toute la base de données. Gratuit, instantané, rien n'est envoyé à un serveur. |
+| IA | Si `CHAT_API_KEY` est définie sur Vercel | `api/chat.ts` envoie la question et la base de données à un modèle d'IA. Si l'IA ne répond pas, les réponses intégrées prennent le relais. |
 
 ### Activer l'IA (optionnel)
 
