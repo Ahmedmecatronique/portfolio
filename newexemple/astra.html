@@ -1,0 +1,282 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Astra — Ahmed Ghfiri</title>
+<style>
+:root{color-scheme:dark;--bg:#101124;--panel:#191a33;--soft:#21233f;--ink:#f8f5ff;--muted:#bec0d4;--dim:#9e9eb9;--accent:#c1aaff;--mint:#94ded3;--line:#39394f;--display:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif;--mono:Consolas,'Courier New',monospace;--pad:clamp(18px,5vw,76px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;font:16px/1.65 var(--sans);color:var(--ink);background:var(--bg)}a{color:inherit;text-decoration:none}p,h1,h2,h3,figure,blockquote,ul{margin:0}ul{padding:0;list-style:none}img{max-width:100%;display:block}button{font:inherit;color:inherit} :focus-visible{outline:2px solid var(--mint);outline-offset:4px}.wrap{width:min(1220px,calc(100% - var(--pad)*2));margin-inline:auto}.mono,.key,.kicker,.folio,.sub,.project-top,.summary-title small{font:500 .76rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.11em;color:var(--accent)}
+.mast{position:sticky;top:0;z-index:8;background:#101124f5;border-bottom:1px solid var(--line)}.mast-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px}.wordmark{display:inline-flex;gap:12px;align-items:center;font:600 .94rem var(--mono);letter-spacing:.22em}.wordmark svg{width:26px;height:26px;color:var(--accent)}.mast nav{display:flex;gap:clamp(15px,2.4vw,34px);font-size:.88rem;color:var(--muted)}.mast nav a:hover,.text-link:hover,.project-link:hover,.mission a:hover{color:var(--mint)}.mast .write{padding:6px 14px;border:1px solid #64617f;border-radius:30px;color:var(--ink)}.mast nav{align-items:center}.mobile{display:none}.skip{position:fixed;top:8px;left:8px;background:var(--ink);color:var(--bg);padding:4px 10px;transform:translateY(-180%);z-index:30}.skip:focus{transform:none}
+.sky{position:relative;isolation:isolate;background:radial-gradient(ellipse at 76% 40%,#393360 0%,#1d1b37 32%,#101124 70%);overflow:hidden}.stars{position:absolute;inset:0;z-index:-1;pointer-events:none}.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#d7d2ff;opacity:.48}.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;column-gap:clamp(16px,4vw,72px);padding:clamp(48px,6vw,88px) 0 22px}.hero h1{font:400 clamp(4.4rem,8.3vw,8.45rem)/.95 var(--display);letter-spacing:-.065em;margin:20px 0 22px}.hero h1 em{color:var(--accent);font-weight:400}.kicker{color:var(--mint);display:flex;gap:10px;align-items:center}.spark{font-size:1.25rem;font-style:normal}.hero-caption{font:400 clamp(1.35rem,2.2vw,2rem)/1.2 var(--display);letter-spacing:-.015em;max-width:27ch}.lead{max-width:54ch;color:var(--muted);margin-top:14px}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:26px}.primary{display:inline-flex;align-items:center;gap:24px;border-radius:28px;padding:12px 20px;background:var(--accent);color:#18132d;font-weight:650}.primary:hover{background:#dfd1ff}.text-link,.project-link,.mission a{border-bottom:1px solid #71678e;font-size:.91rem;font-weight:600}.plate{width:min(96%,435px);margin:auto;text-align:center}.orbit{aspect-ratio:1;position:relative;display:grid;place-items:center}.orbit:before{content:'';width:108%;height:34%;border:1px solid #787197;position:absolute;top:32%;left:-4%;border-radius:50%;transform:rotate(-32deg);z-index:-1}.orbit img{width:80%;height:80%;object-fit:cover;object-position:55% center;border-radius:50%;border:1px solid #89819a;box-shadow:0 0 40px #08091950}.dial{width:100%;height:100%;position:absolute;inset:0;fill:none;stroke:#9790b9;stroke-width:1}.dial .outline{stroke:#6d678f;stroke-dasharray:2 6}.point{position:absolute;color:var(--mint);font-size:28px;right:6%;top:17%;line-height:1}.plate figcaption{color:var(--muted);font:.72rem/1.5 var(--mono);margin-top:6px;text-transform:uppercase;letter-spacing:.08em}.signal{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--mint)}.mission{grid-column:1/-1;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:18px;margin-top:clamp(34px,4vw,60px);padding-top:18px;font-size:.89rem;color:var(--muted)}.mission .key{white-space:nowrap;color:var(--mint)}.mission a{margin-left:auto;white-space:nowrap}
+.metrics{background:#18192e;border-block:1px solid var(--line)}.metrics .wrap{display:grid;grid-template-columns:repeat(5,1fr);padding-block:21px}.stat{padding:0 18px;border-left:1px solid var(--line)}.stat:first-child{border:none;padding-left:0}.stat b{font:400 clamp(1.6rem,2.9vw,2.65rem)/1.1 var(--display);color:var(--accent)}.stat span{display:block;margin-top:4px;color:var(--muted);line-height:1.35;font-size:.81rem}
+main>section{padding-block:clamp(54px,6.4vw,90px);border-bottom:1px solid var(--line)}.head{margin-bottom:28px}.head .mono{display:block;margin-bottom:8px}.head h2,.contact-card h2{font:400 clamp(2.2rem,4.3vw,4rem)/1.06 var(--display);letter-spacing:-.035em;max-width:31ch;text-wrap:balance}.files{border-bottom:1px solid var(--line)}.dossier{border-top:1px solid var(--line)}.dossier summary{display:grid;grid-template-columns:clamp(34px,5vw,70px) 1fr 32px;gap:14px;align-items:center;padding:20px 10px;cursor:pointer;list-style:none}.dossier summary::-webkit-details-marker{display:none}.dossier summary:hover{background:#191a31}.dossier[open]{background:linear-gradient(120deg,#21213f,#141527)}.folio{align-self:start;color:var(--dim);padding-top:7px}.summary-title small{display:block;color:var(--dim);margin-bottom:4px}.summary-title strong{display:block;font:400 clamp(1.25rem,2.3vw,2rem)/1.18 var(--display);color:var(--ink)}.toggle{width:29px;height:29px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--accent)}.toggle:before{content:'+'}.dossier[open] .toggle:before{content:'−'}.detail-body{margin:0 5% 0 clamp(58px,7vw,94px);padding:0 0 25px;display:grid;grid-template-columns:1fr 1.4fr;gap:16px 28px;color:var(--muted)}.detail-body p{font-size:1.02rem}.detail-body ul{list-style:disc;padding-left:1.1em;font-size:.93rem}.detail-body li+li{margin-top:4px}.detail-body li::marker{color:var(--accent)}.tags,.pills{display:flex;flex-wrap:wrap;gap:7px}.tags{grid-column:1/-1}.tag,.pill{font:.81rem/1.5 var(--mono);padding:3px 9px;border-radius:20px;border:1px solid #49465e;color:var(--muted)}.project-link{justify-self:start}
+.about-grid,.path-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(22px,6vw,84px);align-items:start}.about-text p,.step-card p,.step-card li,.school p,.skill p{color:var(--muted)}.about-text p+p{margin-top:12px}.about-text .pills{margin-top:20px}.quote{border-left:2px solid var(--accent);padding:1em 0 1em 22px}.quote blockquote{font:italic 1.45rem/1.4 var(--display);color:var(--ink)}.quote figcaption{margin-top:14px;color:var(--dim);font-size:.86rem}.sub{color:var(--mint);margin-bottom:14px}.step,.school{padding:16px 0;border-top:1px solid var(--line)}.step h3,.school h3,.skill h3{font:600 1.08rem/1.35 var(--sans);margin:5px 0}.step h3 span{color:var(--dim);font-weight:400}.step li{position:relative;padding-left:15px;font-size:.93rem}.step li:before{content:'·';position:absolute;left:2px;color:var(--mint)}.engage{margin-top:24px}.engage li{border-top:1px solid var(--line);padding:10px 0;color:var(--muted)}.engage li b{color:var(--ink);margin-right:8px}
+.top-skills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}.top-skill{display:flex;align-items:center;gap:7px;font:.84rem var(--mono)}.top-skill img{width:35px;height:35px;object-fit:contain;background:#efedf4;padding:5px;border-radius:8px}.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}.skill{border-top:1px solid var(--line);padding:16px 0}.skill h3{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.skill h3 span{color:var(--accent);font:.71rem var(--mono)}.skill p{font-size:.91rem;line-height:1.55}.certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.cert{cursor:zoom-in;text-align:left;display:flex;flex-direction:column;border:0;background:none;padding:0}.cert img{width:100%;aspect-ratio:1.55;object-fit:contain;background:#fff;border-radius:6px}.cert div{padding-top:10px}.cert b{display:block;font:600 .96rem/1.4 var(--sans)}.cert span{display:block;color:var(--muted);font-size:.82rem;margin-top:3px}.cert:hover b{color:var(--mint)}.viewer{width:max-content;max-width:94vw;border:1px solid var(--line);padding:0;border-radius:10px;background:var(--panel);color:var(--ink)}.viewer::backdrop{background:#080915d9}.viewer img{object-fit:contain;max-width:100%;max-height:80vh}.viewer header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:8px 12px}.viewer button{padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:none;cursor:pointer}
+.contact-card{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(26px,7vw,90px);align-items:center}.contact-card h2{color:var(--accent);margin:10px 0}.contact-card p{color:var(--muted);margin-top:10px}.contact-list a{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0}.contact-list a:hover b{color:var(--mint)}.contact-list small{display:block;color:var(--dim);font:.71rem var(--mono);text-transform:uppercase;letter-spacing:.09em}.contact-list b{overflow-wrap:anywhere}.contact-list i{font-style:normal;color:var(--accent)}footer{padding:20px 0;color:var(--dim);font-size:.81rem}footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:920px){.hero h1{font-size:clamp(4rem,8vw,6rem)}.mast nav{gap:16px}.skills,.certs{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid,.path-grid{gap:32px}.hero{column-gap:16px}.mission{flex-wrap:wrap}}
+@media(max-width:740px){.mast-inner{min-height:56px;flex-wrap:wrap}.mobile{display:inline-flex;border:1px solid var(--line);background:transparent;border-radius:20px;padding:7px 14px;cursor:pointer}.mast nav{display:none;width:100%;padding:0 0 14px;flex-wrap:wrap;gap:5px 12px}.mast nav.open{display:flex}.mast nav a{padding:8px 4px}.hero{grid-template-columns:1fr;padding-top:35px;row-gap:22px}.hero-main{max-width:570px}.hero h1{font-size:clamp(3.6rem,14vw,5.5rem);margin:14px 0}.plate{width:min(65vw,270px);justify-self:center}.dial{opacity:.75}.plate figcaption{font-size:.65rem}.mission{margin-top:0;gap:7px 13px}.mission span:nth-child(2){flex-basis:100%}.mission a{margin-left:0}.metrics .wrap{grid-template-columns:repeat(3,1fr);gap:18px 0}.stat{padding:0 12px}.stat:nth-child(4){border:0;padding-left:0}.about-grid,.path-grid,.contact-card,.detail-body{grid-template-columns:1fr}.detail-body{margin-left:22px;margin-right:22px}.dossier summary{grid-template-columns:27px 1fr 26px;gap:8px;padding:16px 5px}.summary-title small{font-size:.69rem}.skills{grid-template-columns:1fr}.certs{gap:16px}.contact-list b{font-size:.94rem}}
+@media(max-width:360px){.metrics .wrap{grid-template-columns:repeat(2,1fr)}.stat{border:0;padding-inline:0 8px}.certs{grid-template-columns:1fr}.primary{gap:10px}.actions{gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<a class="skip" href="#accueil">Aller au contenu</a>
+<header class="mast"><div class="mast-inner wrap">
+  <a class="wordmark" href="#accueil" aria-label="Astra — accueil"><svg aria-hidden="true" viewBox="0 0 30 30"><path fill="currentColor" d="M15 0 18.7 11.3 30 15 18.7 18.7 15 30 11.3 18.7 0 15 11.3 11.3Z"/></svg>ASTRA</a>
+  <button class="mobile" type="button" aria-controls="rubriques" aria-expanded="false">Sommaire</button>
+  <nav aria-label="Sommaire" id="rubriques"><a href="#projets">Projets</a><a href="#profil">Profil</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#certifications">Certifications</a><a class="write" href="#contact">Contact ↗</a></nav>
+</div></header>
+<main>
+<div class="sky"><div class="stars" aria-hidden="true"><i style="left:77.8%;top:10.0%"></i><i style="left:91.5%;top:87.9%"></i><i style="left:18.6%;top:23.5%"></i><i style="left:52.7%;top:64.2%"></i><i style="left:19.8%;top:89.2%"></i><i style="left:70.2%;top:80.7%"></i><i style="left:75.9%;top:71.3%"></i><i style="left:98.5%;top:73.6%"></i><i style="left:98.8%;top:15.3%"></i><i style="left:15.2%;top:75.7%"></i><i style="left:22.1%;top:44.4%"></i><i style="left:53.2%;top:82.4%"></i><i style="left:44.7%;top:96.7%"></i><i style="left:17.8%;top:5.8%"></i><i style="left:89.8%;top:74.2%"></i><i style="left:43.0%;top:60.0%"></i><i style="left:68.0%;top:97.2%"></i><i style="left:59.8%;top:11.2%"></i><i style="left:61.3%;top:52.6%"></i><i style="left:29.6%;top:81.6%"></i><i style="left:68.0%;top:14.3%"></i><i style="left:22.0%;top:98.6%"></i><i style="left:22.1%;top:56.0%"></i><i style="left:82.6%;top:70.0%"></i><i style="left:31.1%;top:60.3%"></i><i style="left:26.6%;top:19.0%"></i><i style="left:25.9%;top:88.4%"></i><i style="left:26.3%;top:5.8%"></i><i style="left:25.0%;top:58.4%"></i><i style="left:84.0%;top:19.3%"></i><i style="left:39.0%;top:16.3%"></i><i style="left:26.5%;top:82.8%"></i><i style="left:82.3%;top:68.2%"></i><i style="left:66.0%;top:79.8%"></i><i style="left:61.8%;top:47.9%"></i><i style="left:77.4%;top:62.5%"></i><i style="left:15.0%;top:71.6%"></i><i style="left:11.0%;top:69.6%"></i><i style="left:34.0%;top:14.7%"></i><i style="left:43.6%;top:65.9%"></i><i style="left:22.4%;top:34.8%"></i><i style="left:30.0%;top:3.0%"></i><i style="left:56.9%;top:5.1%"></i><i style="left:63.7%;top:14.7%"></i><i style="left:17.4%;top:96.6%"></i><i style="left:82.0%;top:82.7%"></i><i style="left:6.9%;top:6.4%"></i><i style="left:23.2%;top:91.5%"></i><i style="left:83.3%;top:52.6%"></i><i style="left:91.9%;top:24.3%"></i><i style="left:89.8%;top:79.6%"></i><i style="left:47.3%;top:5.0%"></i><i style="left:63.8%;top:54.9%"></i><i style="left:94.9%;top:81.7%"></i><i style="left:48.3%;top:68.1%"></i><i style="left:56.1%;top:28.9%"></i><i style="left:95.6%;top:60.8%"></i><i style="left:30.0%;top:30.8%"></i><i style="left:4.0%;top:79.2%"></i><i style="left:42.6%;top:15.1%"></i><i style="left:38.9%;top:87.7%"></i><i style="left:15.8%;top:96.9%"></i><i style="left:32.0%;top:33.7%"></i><i style="left:3.0%;top:6.1%"></i><i style="left:29.4%;top:19.9%"></i></div><section class="hero wrap" id="accueil" aria-labelledby="nom">
+  <div class="hero-main">
+    <p class="kicker"><i class="spark" aria-hidden="true">✦</i> Portfolio de mécatronique</p>
+    <h1 id="nom">Ahmed <em>Ghfiri</em></h1>
+    <p class="hero-caption">Des systèmes complets, de la carte électronique jusqu’au vol.</p>
+    <p class="lead">Systèmes embarqués, drones et robotique : conception mécanique, cartes sur mesure, firmware temps réel, IA embarquée, essais et validation.</p>
+    <div class="actions"><a class="primary" href="#projets">Explorer les projets <span aria-hidden="true">↓</span></a><a class="text-link" href="mailto:ahmedghfiri1@gmail.com">Me contacter ↗</a></div>
+  </div>
+  <figure class="plate">
+    <div class="orbit"><svg class="dial" aria-hidden="true" viewBox="0 0 440 440"><circle class="outline" cx="220" cy="220" r="195"/><line x1="419.00" y1="220.00" x2="429.00" y2="220.00"/><line x1="424.22" y1="237.87" x2="428.20" y2="238.22"/><line x1="421.89" y1="255.60" x2="425.82" y2="256.29"/><line x1="418.01" y1="273.06" x2="421.88" y2="274.09"/><line x1="412.64" y1="290.11" x2="416.40" y2="291.48"/><line x1="405.79" y1="306.64" x2="409.42" y2="308.33"/><line x1="392.34" y1="319.50" x2="401.00" y2="324.50"/><line x1="387.93" y1="337.58" x2="391.20" y2="339.88"/><line x1="377.04" y1="351.77" x2="380.10" y2="354.34"/><line x1="364.96" y1="364.96" x2="367.79" y2="367.79"/><line x1="351.77" y1="377.04" x2="354.34" y2="380.10"/><line x1="337.58" y1="387.93" x2="339.88" y2="391.20"/><line x1="319.50" y1="392.34" x2="324.50" y2="401.00"/><line x1="306.64" y1="405.79" x2="308.33" y2="409.42"/><line x1="290.11" y1="412.64" x2="291.48" y2="416.40"/><line x1="273.06" y1="418.01" x2="274.09" y2="421.88"/><line x1="255.60" y1="421.89" x2="256.29" y2="425.82"/><line x1="237.87" y1="424.22" x2="238.22" y2="428.20"/><line x1="220.00" y1="419.00" x2="220.00" y2="429.00"/><line x1="202.13" y1="424.22" x2="201.78" y2="428.20"/><line x1="184.40" y1="421.89" x2="183.71" y2="425.82"/><line x1="166.94" y1="418.01" x2="165.91" y2="421.88"/><line x1="149.89" y1="412.64" x2="148.52" y2="416.40"/><line x1="133.36" y1="405.79" x2="131.67" y2="409.42"/><line x1="120.50" y1="392.34" x2="115.50" y2="401.00"/><line x1="102.42" y1="387.93" x2="100.12" y2="391.20"/><line x1="88.23" y1="377.04" x2="85.66" y2="380.10"/><line x1="75.04" y1="364.96" x2="72.21" y2="367.79"/><line x1="62.96" y1="351.77" x2="59.90" y2="354.34"/><line x1="52.07" y1="337.58" x2="48.80" y2="339.88"/><line x1="47.66" y1="319.50" x2="39.00" y2="324.50"/><line x1="34.21" y1="306.64" x2="30.58" y2="308.33"/><line x1="27.36" y1="290.11" x2="23.60" y2="291.48"/><line x1="21.99" y1="273.06" x2="18.12" y2="274.09"/><line x1="18.11" y1="255.60" x2="14.18" y2="256.29"/><line x1="15.78" y1="237.87" x2="11.80" y2="238.22"/><line x1="21.00" y1="220.00" x2="11.00" y2="220.00"/><line x1="15.78" y1="202.13" x2="11.80" y2="201.78"/><line x1="18.11" y1="184.40" x2="14.18" y2="183.71"/><line x1="21.99" y1="166.94" x2="18.12" y2="165.91"/><line x1="27.36" y1="149.89" x2="23.60" y2="148.52"/><line x1="34.21" y1="133.36" x2="30.58" y2="131.67"/><line x1="47.66" y1="120.50" x2="39.00" y2="115.50"/><line x1="52.07" y1="102.42" x2="48.80" y2="100.12"/><line x1="62.96" y1="88.23" x2="59.90" y2="85.66"/><line x1="75.04" y1="75.04" x2="72.21" y2="72.21"/><line x1="88.23" y1="62.96" x2="85.66" y2="59.90"/><line x1="102.42" y1="52.07" x2="100.12" y2="48.80"/><line x1="120.50" y1="47.66" x2="115.50" y2="39.00"/><line x1="133.36" y1="34.21" x2="131.67" y2="30.58"/><line x1="149.89" y1="27.36" x2="148.52" y2="23.60"/><line x1="166.94" y1="21.99" x2="165.91" y2="18.12"/><line x1="184.40" y1="18.11" x2="183.71" y2="14.18"/><line x1="202.13" y1="15.78" x2="201.78" y2="11.80"/><line x1="220.00" y1="21.00" x2="220.00" y2="11.00"/><line x1="237.87" y1="15.78" x2="238.22" y2="11.80"/><line x1="255.60" y1="18.11" x2="256.29" y2="14.18"/><line x1="273.06" y1="21.99" x2="274.09" y2="18.12"/><line x1="290.11" y1="27.36" x2="291.48" y2="23.60"/><line x1="306.64" y1="34.21" x2="308.33" y2="30.58"/><line x1="319.50" y1="47.66" x2="324.50" y2="39.00"/><line x1="337.58" y1="52.07" x2="339.88" y2="48.80"/><line x1="351.77" y1="62.96" x2="354.34" y2="59.90"/><line x1="364.96" y1="75.04" x2="367.79" y2="72.21"/><line x1="377.04" y1="88.23" x2="380.10" y2="85.66"/><line x1="387.93" y1="102.42" x2="391.20" y2="100.12"/><line x1="392.34" y1="120.50" x2="401.00" y2="115.50"/><line x1="405.79" y1="133.36" x2="409.42" y2="131.67"/><line x1="412.64" y1="149.89" x2="416.40" y2="148.52"/><line x1="418.01" y1="166.94" x2="421.88" y2="165.91"/><line x1="421.89" y1="184.40" x2="425.82" y2="183.71"/><line x1="424.22" y1="202.13" x2="428.20" y2="201.78"/></svg>
+      <img src="../public/frames/frame_120.jpg" width="1280" height="720" alt="Portrait d’Ahmed Ghfiri"/>
+      <span class="point" aria-hidden="true">✦</span>
+    </div>
+    <figcaption><span class="signal" aria-hidden="true"></span>Tunis, Tunisie · mobile en France</figcaption>
+  </figure>
+  <div class="mission"><span class="key">PROCHAINE ÉTAPE</span><span>Disponible — PFE de 6 mois en France, début entre décembre 2026 et avril 2027</span><a href="https://github.com/Ahmedmecatronique" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</section></div>
+<div class="metrics"><div class="wrap">
+          <div class="stat"><b>1er</b><span>de promotion en systèmes embarqués (1re et 2e année ingénieur)</span></div>
+          <div class="stat"><b>9e / 33</b><span>classement général 2025-2026</span></div>
+          <div class="stat"><b>3</b><span>projets majeurs open source</span></div>
+          <div class="stat"><b>5</b><span>stages en entreprise (2022 – 2026)</span></div>
+          <div class="stat"><b>7</b><span>certifications : Dassault Systèmes, NVIDIA, MathWorks…</span></div></div></div>
+<section id="projets">
+      <div class="wrap">
+        <div class="head reveal"><span class="mono">01 — Projets</span><h2>Du concept au prototype qui fonctionne.</h2></div>
+        <div class="files"><details class="dossier" open>
+      <summary><span class="folio">01</span><span class="summary-title"><small>Projet CDIO · ESPRIT · 2025 – 2026</small><strong>AquaWing — Drone VTOL autonome de sauvetage en mer</strong></span><span class="toggle" aria-hidden="true"></span></summary>
+      <div class="detail-body"><p>Un drone qui patrouille en mer, détecte les victimes par IA (RGB + thermique) et largue automatiquement une bouée de sauvetage.</p>
+            <ul>
+              <li>Cellule VTOL sous SolidWorks, simulation aérodynamique (ANSYS) et structurelle (Abaqus)</li>
+              <li>Firmware de vol temps réel sur STM32 en C/C++, PID réglables en vol</li>
+              <li>Navigation GPS autonome par waypoints et largage d’une bouée CO2</li>
+              <li>Détection de victimes YOLO / OpenCV, alerte au-delà de 85 % de confiance</li>
+              <li>Station sol temps réel : télémétrie, double flux vidéo, réglage des gains</li>
+            </ul>
+            <div class="tags"><span class="tag">STM32</span><span class="tag">C/C++</span><span class="tag">Raspberry Pi</span><span class="tag">YOLO</span><span class="tag">OpenCV</span><span class="tag">SolidWorks</span><span class="tag">ANSYS</span><span class="tag">FastAPI</span></div>
+            <a class="project-link" href="https://github.com/Ahmedmecatronique/AquaWing" target="_blank" rel="noreferrer">Voir le code sur GitHub ↗</a></div>
+    </details>
+<details class="dossier">
+      <summary><span class="folio">02</span><span class="summary-title"><small>Projet personnel · 2025 – 2026</small><strong>Bras manipulateur 6 axes — ROS 2 / STM32</strong></span><span class="toggle" aria-hidden="true"></span></summary>
+      <div class="detail-body"><p>Pile de contrôle complète, de la cinématique inverse au firmware temps réel, avec jumeau numérique 3D et vision.</p>
+            <ul>
+              <li>10 nœuds ROS 2 Humble, trajectoires quintiques à 100 Hz</li>
+              <li>IK analytique 8 configurations, gestion des singularités</li>
+              <li>STM32 + FreeRTOS + micro-ROS : PID 1 kHz, pas à 20 kHz sur 6 axes</li>
+              <li>54 tests unitaires, une seule source de vérité (<code>robot.yaml</code>)</li>
+            </ul>
+            <div class="tags"><span class="tag">ROS 2 Humble</span><span class="tag">STM32F446</span><span class="tag">FreeRTOS</span><span class="tag">micro-ROS</span><span class="tag">PySide6</span><span class="tag">ArUco</span></div>
+            <a class="project-link" href="https://github.com/Ahmedmecatronique/robot-6-axe-ros" target="_blank" rel="noreferrer">Voir le code sur GitHub ↗</a></div>
+    </details>
+<details class="dossier">
+      <summary><span class="folio">03</span><span class="summary-title"><small>Personnel · 2025 – 2026</small><strong>Contrôleur de vol quadricoptère en virgule fixe</strong></span><span class="toggle" aria-hidden="true"></span></summary>
+      <div class="detail-body"><p>Firmware de vol complet sur un microcontrôleur sans FPU, entièrement en virgule fixe. Boucle PID à 3 000 Hz.</p>
+            <div class="tags"><span class="tag">STM32F103</span><span class="tag">C</span><span class="tag">PID</span><span class="tag">IMU</span><span class="tag">nRF24</span></div>
+            <a class="project-link" href="https://github.com/Ahmedmecatronique/firmware_drone_manuel_stm32f103c8t6" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+    </details>
+<details class="dossier">
+      <summary><span class="folio">04</span><span class="summary-title"><small>Stage R&amp;D · TECHNOZOR · 2026</small><strong>Contrôleur de vol STM32 custom + drone sous-marin</strong></span><span class="toggle" aria-hidden="true"></span></summary>
+      <div class="detail-body"><p>Carte de contrôle de vol conçue de zéro, mise en service bare metal et validée en vol, puis portée sur un drone sous-marin.</p>
+            <div class="tags"><span class="tag">Altium Designer</span><span class="tag">KiCad</span><span class="tag">PixHawk</span><span class="tag">Bare metal</span><span class="tag">AUV</span></div></div>
+    </details>
+<details class="dossier">
+      <summary><span class="folio">05</span><span class="summary-title"><small>Stage · COFICAB · 2024</small><strong>Machine d’irradiation de câbles automatisée</strong></span><span class="toggle" aria-hidden="true"></span></summary>
+      <div class="detail-body"><p>Conception complète d’une machine sous SolidWorks et remplacement d’une procédure manuelle par un contrôle automatisé.</p>
+            <div class="tags"><span class="tag">SolidWorks</span><span class="tag">Raspberry Pi 5</span><span class="tag">Automatisation</span></div></div>
+    </details></div></div></section>
+<section id="profil">
+      <div class="wrap">
+        <div class="head reveal"><span class="mono">02 — Profil</span><h2>Un profil hybride : mécanique, électronique, logiciel et IA.</h2></div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>Élève ingénieur en dernière année de génie électromécanique, spécialité mécatronique, à ESPRIT Tunis (programme accrédité EUR-ACE / CTI).</p>
+            <p>Je peux mener un système de bout en bout : conception mécanique, conception de carte, firmware temps réel, perception embarquée, supervision, essais et validation.</p>
+            <p>Parti d’une licence en génie mécanique, j’ai construit mes compétences en électronique, programmation embarquée, conception de cartes, simulation et IA projet après projet. Ce que je sais faire de mieux, c’est apprendre vite et aller jusqu’au prototype qui fonctionne.</p>
+            <p>Je recherche un stage de fin d’études de 6 mois en France, idéalement en laboratoire de recherche, avec pour objectif à long terme un doctorat en drones et navigation autonome.</p>
+            <div class="pills">
+              <span class="pill">Autonomie</span><span class="pill">Rigueur</span><span class="pill">Curiosité</span><span class="pill">Apprentissage rapide</span><span class="pill">Goût du terrain</span><span class="pill">Travail en équipe pluridisciplinaire</span>
+            </div>
+          </div>
+          <figure class="quote reveal">
+            <blockquote>Ahmed a su démontrer de solides compétences techniques, un grand sérieux, ainsi qu’une remarquable capacité d’adaptation.</blockquote>
+            <figcaption><b>Wafa Gritli</b> — enseignante-formatrice, ESPRIT<br />Lettre de recommandation, octobre 2026</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+<section id="parcours">
+      <div class="wrap">
+        <div class="head reveal"><span class="mono">03 — Parcours</span><h2>Cinq stages, de l’atelier d’usinage au drone en vol.</h2></div>
+        <div class="path-grid">
+          <div>
+            <p class="sub mono">Expérience</p>
+            <div class="timeline">
+              <div class="step reveal"><div class="step-card">
+                <span class="step-date mono">Juil. – août 2026 · 2 mois</span>
+                <h3>Stagiaire R&amp;D drones et systèmes embarqués <span>— TECHNOZOR, Tunis</span></h3>
+                <ul>
+                  <li>Deux contrôleurs de vol sur la même cellule : PixHawk et carte STM32 entièrement custom (Altium Designer, KiCad)</li>
+                  <li>Mise en service bare metal : horloges, drivers I2C / SPI / UART, ADC + DMA, PWM</li>
+                  <li>Validation comparative sur banc, jusqu’à la validation en vol</li>
+                  <li>Châssis étanche et portage sur un drone sous-marin autonome (AUV)</li>
+                </ul>
+              </div></div>
+              <div class="step reveal"><div class="step-card">
+                <span class="step-date mono">2025 · 1,5 mois</span>
+                <h3>Stagiaire ingénieur <span>— STEG, Tunis</span></h3>
+                <p>Cartographie du réseau national de distribution électrique : topologie HT / MT / BT et postes de transformation.</p>
+              </div></div>
+              <div class="step reveal"><div class="step-card">
+                <span class="step-date mono">Févr. – mai 2024 · 4 mois</span>
+                <h3>Stagiaire, département Maintenance <span>— COFICAB, Tunis</span></h3>
+                <p>Conception SolidWorks d’une machine d’irradiation de câbles et automatisation de la procédure sur Raspberry Pi 5, conforme aux normes de radiation industrielle.</p>
+              </div></div>
+              <div class="step reveal"><div class="step-card">
+                <span class="step-date mono">Janv. – févr. 2023 · 1 mois</span>
+                <h3>Stagiaire automatisation <span>— Société Nouvelle du Liège, Tabarka</span></h3>
+                <p>Systèmes automatisés et programmation d’automates (PLC).</p>
+              </div></div>
+              <div class="step reveal"><div class="step-card">
+                <span class="step-date mono">Janv. – févr. 2022 · 1 mois</span>
+                <h3>Stagiaire d’initiation <span>— Entreprise de Mécanique Générale, Tabarka</span></h3>
+                <p>Techniques d’usinage et fabrication mécanique en atelier.</p>
+              </div></div>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <p class="sub mono">Formation</p>
+            <div class="school">
+              <span class="mono">2024 – 2027</span>
+              <h3>ESPRIT — Tunis</h3>
+              <p>Diplôme d’ingénieur en génie électromécanique, spécialité mécatronique (EUR-ACE / CTI). Dernière année.</p>
+            </div>
+            <div class="school">
+              <span class="mono">2021 – 2024</span>
+              <h3>ISET Béja</h3>
+              <p>Licence en génie mécanique, spécialité mécatronique. Mention Assez bien.</p>
+            </div>
+            <div class="school">
+              <span class="mono">2021</span>
+              <h3>Lycée de Tabarka</h3>
+              <p>Baccalauréat technique.</p>
+            </div>
+
+            <div class="engage">
+              <p class="sub mono">Engagement</p>
+              <ul>
+                <li><b>Club Aéro ESPRIT</b>Vice-président (2025-2026) : avions RC et drones de compétition</li>
+                <li><b>IEEE</b>Membre depuis 2024</li>
+                <li><b>Formateur Arduino</b>Initiation à la programmation pour enfants, en association</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<section id="competences">
+      <div class="wrap">
+        <div class="head reveal"><span class="mono">04 — Compétences</span><h2>La chaîne complète, du schéma au vol.</h2></div>
+        <div class="top-skills reveal">
+          <span class="top-skill"><img src="../public/logos/stmicroelectronics.svg" alt="" />STM32</span>
+          <span class="top-skill"><img src="../public/logos/cplusplus.svg" alt="" />C / C++</span>
+          <span class="top-skill"><img src="../public/logos/freertos.png" alt="" />FreeRTOS</span>
+          <span class="top-skill"><img src="../public/logos/ros.svg" alt="" />ROS 2</span>
+          <span class="top-skill"><img src="../public/logos/altiumdesigner.svg" alt="" />Altium</span>
+          <span class="top-skill"><img src="../public/logos/kicad.svg" alt="" />KiCad</span>
+          <span class="top-skill"><img src="../public/logos/solidworks.png" alt="" />SolidWorks</span>
+          <span class="top-skill"><img src="../public/logos/opencv.svg" alt="" />OpenCV / YOLO</span>
+          <span class="top-skill"><img src="../public/logos/python.svg" alt="" />Python</span>
+        </div>
+        <div class="skills">
+          <div class="skill reveal"><h3>Logiciel embarqué <span>01</span></h3><p>C, C++, bare metal, HAL, STM32CubeIDE, ARM Cortex-M, FreeRTOS, micro-ROS, temps réel, virgule fixe, basse consommation</p></div>
+          <div class="skill reveal"><h3>Microcontrôleurs &amp; cartes <span>02</span></h3><p>STM32 (F446, F103), Raspberry Pi 3/4/5, ESP32, Arduino, FPGA</p></div>
+          <div class="skill reveal"><h3>Conception de cartes <span>03</span></h3><p>Altium Designer, KiCad, routage multicouche, fabrication, assemblage, bring-up, alimentation Li-Po/LDO, thermique &amp; CEM</p></div>
+          <div class="skill reveal"><h3>Communication <span>04</span></h3><p>UART, SPI, I2C, CAN, nRF24, TCP/IP, WebSocket, DDS, conception de trames</p></div>
+          <div class="skill reveal"><h3>Robotique &amp; contrôle <span>05</span></h3><p>ROS 2 Humble, PID, boucle fermée, trajectoires, cinématique directe/inverse, fusion IMU/GPS/baro/magnéto, PixHawk</p></div>
+          <div class="skill reveal"><h3>IA &amp; vision <span>06</span></h3><p>OpenCV, YOLO, vision thermique, fusion RGB/thermique, IA embarquée, ArUco, calibration caméra et main-œil</p></div>
+          <div class="skill reveal"><h3>CAO mécanique <span>07</span></h3><p>SolidWorks (niveau avancé — CSWA &amp; CSWP), CATIA V5, conception orientée fabrication, conception étanche et modulaire</p></div>
+          <div class="skill reveal"><h3>Simulation &amp; calcul <span>08</span></h3><p>MATLAB / Simulink, Abaqus (FEA), ANSYS (CFD), HyperMesh, OptiStruct, FluidSIM, RDM</p></div>
+          <div class="skill reveal"><h3>Automatisme industriel <span>09</span></h3><p>Siemens TIA Portal, PLCSIM, automates Siemens, SCADA</p></div>
+          <div class="skill reveal"><h3>Électronique numérique <span>10</span></h3><p>VHDL (RTL, FSM), QuestaSim, Intel Quartus</p></div>
+          <div class="skill reveal"><h3>Logiciel &amp; web <span>11</span></h3><p>Python, FastAPI, SQLite, JWT, HTML/CSS/JS, PySide6/Qt, OpenGL, Docker, Linux, Git</p></div>
+          <div class="skill reveal"><h3>Essais &amp; méthode <span>12</span></h3><p>Plans d’essais, bancs de test, debug sur cible (SWD), analyse de traces, tests unitaires, démarche CDIO</p></div>
+        </div>
+      </div>
+    </section>
+<section id="certifications">
+      <div class="wrap">
+        <div class="head reveal"><span class="mono">05 — Certifications</span><h2>Certifications et attestations.</h2></div>
+        <div class="certs">
+          <button class="cert reveal" type="button" data-full="../public/certificates/cswp.webp"><img src="../public/certificates/cswp-thumb.webp" alt="" /><div><b>SOLIDWORKS Design Professional (CSWP)</b><span>Dassault Systèmes · 16 nov. 2026</span></div></button>
+          <button class="cert reveal" type="button" data-full="../public/certificates/nvidia-diffusion-models.webp"><img src="../public/certificates/nvidia-diffusion-models-thumb.webp" alt="" /><div><b>Generative AI with Diffusion Models</b><span>NVIDIA DLI · 13 nov. 2026</span></div></button>
+          <button class="cert reveal" type="button" data-full="../public/certificates/matlab-onramp.webp"><img src="../public/certificates/matlab-onramp-thumb.webp" alt="" /><div><b>MATLAB Onramp</b><span>MathWorks · 9 oct. 2026</span></div></button>
+          <button class="cert reveal" type="button" data-full="../public/certificates/nvidia-predictive-maintenance.webp"><img src="../public/certificates/nvidia-predictive-maintenance-thumb.webp" alt="" /><div><b>Applications of AI for Predictive Maintenance</b><span>NVIDIA DLI · 7 oct. 2026</span></div></button>
+          <button class="cert reveal" type="button" data-full="../public/certificates/bal-des-projets.webp"><img src="../public/certificates/bal-des-projets-thumb.webp" alt="" /><div><b>Bal des Projets, 12e édition</b><span>ESPRIT · juin 2025</span></div></button>
+          <button class="cert reveal" type="button" data-full="../public/certificates/cswa.webp"><img src="../public/certificates/cswa-thumb.webp" alt="" /><div><b>Certified SOLIDWORKS Associate (CSWA)</b><span>Dassault Systèmes · avr. 2022 · 195/240</span></div></button>
+          <button class="cert reveal" type="button" data-full="../public/certificates/arduino-robotics.webp"><img src="../public/certificates/arduino-robotics-thumb.webp" alt="" /><div><b>Robotique Arduino</b><span>Elites Pro Academy, Béja · avr. 2022</span></div></button>
+        </div>
+      </div>
+    </section>
+<section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <div>
+            <span class="mono">06 — Contact</span>
+            <h2>Construisons la suite ensemble.</h2>
+            <p>Je recherche un stage de fin d’études de 6 mois en France : systèmes embarqués, drones, robotique ou automatisation, idéalement en laboratoire de recherche.</p>
+            <p><b>Langues :</b> Arabe (maternelle) · Français (C1) · Anglais (B2)</p>
+          </div>
+          <div class="contact-list">
+            <a href="mailto:ahmedghfiri1@gmail.com"><span><small>E-mail</small><b>ahmedghfiri1@gmail.com</b></span><i>↗</i></a>
+            <a href="https://wa.me/21650822198" target="_blank" rel="noreferrer"><span><small>Téléphone / WhatsApp</small><b>+216 50 822 198</b></span><i>↗</i></a>
+            <a href="https://www.linkedin.com/in/ahmed-ghfiri-63baa0298/" target="_blank" rel="noreferrer"><span><small>LinkedIn</small><b>ahmed-ghfiri</b></span><i>↗</i></a>
+            <a href="https://github.com/Ahmedmecatronique" target="_blank" rel="noreferrer"><span><small>GitHub</small><b>Ahmedmecatronique</b></span><i>↗</i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Ahmed Ghfiri</span><span>ASTRA · Maquette locale</span><a href="#accueil">Retour en haut ↑</a></div></footer>
+<dialog class="viewer" id="cert-view" aria-labelledby="cert-name"><header><span id="cert-name">Attestation</span><form method="dialog"><button type="submit" autofocus>Fermer ×</button></form></header><img alt=""/></dialog>
+<script>
+const menu = document.querySelector('.mobile');
+const navigation = document.querySelector('#rubriques');
+function closeMenu() {
+  navigation.classList.remove('open');
+  menu.setAttribute('aria-expanded', 'false');
+}
+menu.addEventListener('click', () => {
+  const open = navigation.classList.toggle('open');
+  menu.setAttribute('aria-expanded', String(open));
+});
+navigation.addEventListener('click', closeMenu);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navigation.classList.contains('open')) {
+    closeMenu();
+    menu.focus();
+  }
+});
+const viewer = document.querySelector('#cert-view');
+const viewerImg = viewer.querySelector('img');
+const viewerName = viewer.querySelector('#cert-name');
+for (const button of document.querySelectorAll('.cert')) {
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.addEventListener('click', () => {
+    const title = button.querySelector('b').textContent;
+    viewerName.textContent = title;
+    viewerImg.alt = title;
+    viewerImg.src = button.dataset.full;
+    viewer.showModal();
+  });
+}
+viewer.addEventListener('click', event => {
+  if (event.target !== viewer) return;
+  const box = viewer.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+});
+</script></body></html>

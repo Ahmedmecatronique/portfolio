@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&family=Alex+Brush&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 
 /* ===== Design tokens — adjust colors, fonts, sizes and spacing here ===== */
@@ -6,6 +6,9 @@
   --font-sans: 'Manrope', 'Inter', 'Segoe UI', sans-serif;
   --font-mono: 'DM Mono', ui-monospace, monospace;
   --font-script: 'Alex Brush', cursive;
+  /* Introduction (À propos): elegant serif for the statement and its first sentence, light sans for the rest. */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-light: 'Jost', var(--font-sans);
   --bg: #060f16;
   --surface: #0e1e29;
   --text: #ffffff;
@@ -82,7 +85,6 @@ main, footer { position: relative; }
 
 /* ===== Navigation ===== */
 .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 74px; padding: 0 var(--gutter); border-bottom: 1px solid var(--separator); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(15px); }
-.hero-name { margin: 0 0 .12em; color: var(--accent-2); font-family: var(--font-sans); font-size: clamp(2.5rem, 4.6vw, 4.25rem); font-weight: 800; line-height: 1.12; letter-spacing: var(--title-tracking); text-transform: uppercase; }
 .topbar nav { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; font: 500 var(--fs-label) var(--font-mono); letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
 /* The centered menu (8 links) would run into the toggles on narrower screens. */
 @media (max-width: 1100px) { .topbar nav { display: none; } }
@@ -112,28 +114,39 @@ h2 span, .display-copy span { color: var(--accent); font-style: normal; }
 /* ===== Buttons & links ===== */
 .live-dot { display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: #6dde99; box-shadow: 0 0 9px #6dde99; }
 
-/* ===== Accueil ===== */
-.intro-section { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 150px 0 90px; }
-/* Text runs the full width of the column (--content-max) before wrapping. */
-.intro-left { width: 100%; }
-/* Indented by roughly the width of "AH" so the title starts under the M of AHMED
-   (same font size as .hero-name, so an em offset tracks it at every breakpoint). */
-.intro-left h1 { margin: 0 0 36px 1.4em; color: var(--text); font-size: clamp(2.5rem, 4.6vw, 4.25rem); font-weight: 800; line-height: 1.12; letter-spacing: var(--title-tracking); }
-/* Each title line sits on its own translucent rounded box; the text inside is a gradient. */
-.title-box { display: inline-block; margin-bottom: .08em; padding: .02em .16em .06em; border-radius: .14em; background: rgba(var(--scrim-rgb), .55); box-shadow: 0 0 0 1px var(--line); backdrop-filter: blur(6px); }
-.title-a, .title-b { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-.title-a { background-image: linear-gradient(90deg, var(--text) 50%, color-mix(in srgb, var(--accent-2) 45%, var(--text))); }
-.title-b { background-image: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 60%, var(--bg))); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 35%, transparent)); }
-.intro-tagline { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--separator); }
-.intro-tagline h2 { margin: 0 0 16px; color: var(--text); font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: var(--title-tracking); }
-.intro-tagline p { margin: 0; color: var(--text-2); font-size: var(--fs-body); line-height: var(--lh-body); }
+/* ===== Accueil — centred first screen: moving portrait in a circle, name, pitch ===== */
+.intro-section { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 100px var(--gutter) 48px; text-align: center; }
+/* Soft glows in the two accent colours of the site. */
+.intro-section::before, .intro-section::after { content: ''; position: absolute; z-index: -1; aspect-ratio: 1; border-radius: 50%; filter: blur(100px); pointer-events: none; }
+.intro-section::before { width: min(48vw, 640px); left: -10vw; top: 2%; background: var(--accent); opacity: .2; }
+.intro-section::after { width: min(44vw, 580px); right: -8vw; bottom: 0; background: var(--accent-2); opacity: .16; }
+.hero { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 980px; }
+/* The photo sequence plays inside the circle (HeroPortrait.tsx). Change the size here. */
+.hero-portrait { width: clamp(200px, min(26vw, 32vh), 340px); aspect-ratio: 1; padding: 6px; border-radius: 50%; background: conic-gradient(from 210deg, var(--accent), var(--accent-2), var(--accent)); box-shadow: 0 0 70px color-mix(in srgb, var(--accent) 28%, transparent); }
+.hero-portrait-canvas { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--surface); filter: brightness(1.12) contrast(1.03); }
+.hero-role { margin: 24px 0 0; color: var(--accent); font: 500 var(--fs-label) var(--font-mono); letter-spacing: .16em; text-transform: uppercase; }
+.hero-name { margin: 10px 0 0; color: var(--text); font-size: clamp(3rem, min(8.6vw, 12vh), 6.8rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.hero-name span { background-image: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.hero-headline { margin: 20px 0 0; max-width: 24ch; color: var(--text); font-size: clamp(1.35rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.2; letter-spacing: var(--title-tracking); }
+.hero-lead { margin: 16px 0 0; max-width: 60ch; color: var(--text-2); font-size: var(--fs-body); line-height: var(--lh-body); }
+/* Availability badge under the pitch. */
+.hero-availability { display: inline-flex; align-items: center; margin: 26px 0 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(var(--scrim-rgb), .55); backdrop-filter: blur(6px); color: var(--text); font-size: var(--fs-secondary); font-weight: 600; line-height: 1.4; text-align: left; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+.hero-button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: var(--fs-secondary); font-weight: 700; transition: border-color .2s, color .2s, filter .2s; }
+.hero-button:hover { border-color: var(--accent); color: var(--accent); }
+.hero-button.primary { border-color: transparent; background: var(--accent-gradient); color: var(--bg); }
+.hero-button.primary:hover { color: var(--bg); filter: brightness(1.1); }
+.hero-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* ===== À propos ===== */
-.about-content { padding-top: 48px; }
-.display-copy { margin: 0; color: var(--text); font-size: clamp(2.1rem, 4.2vw, 3.75rem); font-weight: 700; line-height: var(--title-leading); letter-spacing: var(--title-tracking); }
-.about-details { padding-top: 32px; color: var(--text-2); font-size: var(--fs-body); line-height: var(--lh-body); }
-.about-details p { margin: 0 0 20px; }
-.signature { padding-top: 19px; border-top: 1px solid var(--separator); color: var(--text); font-size: var(--fs-body); font-weight: 600; }
+/* ===== À propos — centred introduction: serif statement, serif first sentence, light text ===== */
+.section-wrap.about-section { max-width: 1080px; margin: 0 auto; }
+.display-copy { margin: 0; color: var(--text); font-family: var(--font-serif); font-size: clamp(2.5rem, 5vw, 4.4rem); font-weight: 400; line-height: 1.1; text-align: center; }
+/* Small diamond under the statement. */
+.display-copy::after { content: '◆'; display: block; margin-top: 20px; color: var(--accent-2); font-size: .7rem; line-height: 1; }
+.about-intro { max-width: 68ch; margin: 44px auto 0; color: var(--text-2); font-family: var(--font-light); font-size: 1.14rem; font-weight: 300; line-height: 1.7; text-align: center; }
+.about-intro p { margin: 0 0 18px; }
+.about-intro p:first-child { margin-bottom: 24px; color: var(--text); font-family: var(--font-serif); font-size: clamp(1.45rem, 2.3vw, 1.85rem); font-weight: 400; line-height: 1.35; }
+.signature { margin-top: 36px; padding-top: 19px; border-top: 1px solid var(--separator); color: var(--text); font-size: var(--fs-body); font-weight: 600; text-align: center; }
 .signature span { color: var(--muted); font-size: var(--fs-secondary); font-weight: 400; }
 
 /* ===== Expertise ===== */
@@ -231,12 +244,11 @@ h2 span, .display-copy span { color: var(--accent); font-style: normal; }
 .contact-section h2 { margin: 0 0 24px; }
 .contact-lead { margin: 0 0 40px; color: var(--text-2); font-size: var(--fs-body); line-height: var(--lh-body); }
 .contact-email { display: inline-flex; align-items: center; gap: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--accent); color: var(--accent); font-size: clamp(1.1rem, 2vw, 1.6rem); font-weight: 600; overflow-wrap: anywhere; }
-.contact-meta { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 40px; color: var(--text-2); font-size: var(--fs-body); }
+.contact-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 40px; color: var(--text-2); font-size: var(--fs-body); }
 .contact-meta span, .contact-meta a { display: flex; gap: 8px; align-items: center; }
 .contact-meta a:hover { color: var(--accent); }
 .contact-logo { width: 20px; height: 20px; flex: none; }
 .contact-languages { margin-top: 20px; color: var(--text-2); font-size: var(--fs-secondary); }
-.contact-availability { display: flex; align-items: center; margin-top: 12px; color: var(--text); font-size: var(--fs-secondary); font-weight: 600; }
 
 /* ===== Footer — opaque bar so it never sits on the photo ===== */
 footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; text-align: center; gap: 12px 24px; padding: 22px var(--gutter); border-top: 1px solid var(--separator); background: rgba(var(--scrim-rgb), .97); color: var(--muted); font-size: var(--fs-footer); }
@@ -309,9 +321,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: c
 /* ===== Mobile ===== */
 @media (max-width: 800px) {
   .topbar nav { display: none; }
-  .intro-section { padding: 130px 0 60px; }
-  .intro-left { max-width: none; }
-  .intro-left h1, .hero-name { font-size: clamp(2.4rem, 8.2vw, 3.75rem); }
+  .intro-section { padding: 104px var(--gutter) 56px; }
   .skill-row { grid-template-columns: 40px 1fr 24px; padding: 18px 0; }
   .skill-title { font-size: var(--fs-body); }
   .skill-desc { display: none; padding-right: 12px; }
@@ -327,15 +337,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: c
 /* ===== Phone (≤600px): one column everywhere, text sized to fit 360px ===== */
 @media (max-width: 600px) {
   .icon-toggle { min-width: 44px; height: 44px; }
-  .intro-section { padding: 112px 0 56px; }
-  .intro-left h1, .hero-name { font-size: clamp(1.75rem, 8.6vw, 2.6rem); }
-  .intro-left h1 { margin-left: .7em; }
-  .title-box { max-width: 100%; }
-  .intro-tagline { margin-top: 32px; padding-top: 22px; }
-  .intro-tagline h2 { font-size: clamp(1.2rem, 5.4vw, 1.5rem); }
+  .intro-section { padding: 96px var(--gutter) 88px; }
+  .hero-name { font-size: clamp(2.6rem, 13vw, 3.6rem); }
+  .hero-actions { width: 100%; }
+  .hero-button { flex: 1 1 auto; justify-content: center; }
   .section-heading h2, .contact-section h2 { margin: 24px 0 36px; font-size: clamp(1.8rem, 8vw, 2.4rem); }
   .contact-section h2 { margin: 0 0 20px; }
-  .display-copy { font-size: clamp(1.7rem, 7.6vw, 2.3rem); }
+  .display-copy { font-size: clamp(2rem, 9vw, 2.6rem); }
   .heading-note { margin: -16px 0 36px; }
   .node-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 8px; overflow: visible; padding: 8px 0 0; }
   .system-node { flex: none; min-height: 44px; padding: 0 2px; }
@@ -399,4 +407,48 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: c
   .chat-launcher-label { display: none; }
   .chat-launcher:not(.is-open) { padding: 0; justify-content: center; }
   .chat-panel { right: 8px; left: 8px; bottom: 78px; width: auto; height: calc(100dvh - 74px - 78px - 8px); }
+}
+
+/* ===== Certificates (Certifications.tsx): thumbnail, hover preview, full-screen view ===== */
+.timeline-row.cert-row { grid-template-columns: 132px 1fr 116px; }
+.cert-row > .cert-thumb { grid-column: 3; grid-row: 1 / span 3; align-self: center; }
+.cert-thumb { display: block; width: 116px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; cursor: zoom-in; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.cert-thumb img { display: block; width: 100%; height: 78px; object-fit: cover; object-position: top; }
+.cert-thumb:hover, .cert-row:hover .cert-thumb { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, .3); }
+.cert-thumb:focus-visible, .cert-lightbox-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Preview beside the list, in the free right half of the page. Wide screens with a mouse only. */
+.cert-preview { display: none; }
+@media (min-width: 1101px) and (hover: hover) {
+  .cert-preview { display: block; position: fixed; top: calc(50% + 37px); right: var(--gutter); z-index: 7; width: min(38vw, 620px); padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, .5); transform: translateY(-50%); pointer-events: none; animation: cert-preview-in .18s ease-out both; }
+  .cert-preview img { display: block; width: 100%; height: auto; max-height: calc(100vh - 150px); object-fit: contain; border-radius: 6px; }
+}
+@keyframes cert-preview-in { from { opacity: 0; transform: translateY(-50%) scale(.97); } to { opacity: 1; transform: translateY(-50%); } }
+
+.cert-lightbox { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 64px 16px 24px; background: rgba(3, 9, 14, .88); backdrop-filter: blur(6px); cursor: zoom-out; animation: cert-fade .2s ease-out both; }
+.cert-lightbox figure { display: flex; flex-direction: column; gap: 12px; max-width: min(1100px, 100%); max-height: 100%; margin: 0; cursor: default; }
+.cert-lightbox img { display: block; max-width: 100%; max-height: calc(100dvh - 150px); width: auto; height: auto; border-radius: 8px; background: #fff; box-shadow: 0 24px 70px rgba(0, 0, 0, .6); }
+.cert-lightbox figcaption { color: #e6edf3; font-size: var(--fs-secondary); text-align: center; }
+.cert-lightbox-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: rgba(0, 0, 0, .4); color: #fff; cursor: pointer; }
+.cert-lightbox-close:hover { border-color: #fff; }
+@keyframes cert-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cert-preview, .cert-lightbox { animation: none; } .cert-thumb { transition: none; } }
+
+@media (max-width: 600px) {
+  /* One column on phones: the thumbnail goes under the text, as on LinkedIn. */
+  .timeline-row.cert-row { grid-template-columns: 1fr; }
+  .cert-row > .cert-thumb { grid-column: 1; grid-row: auto; justify-self: start; width: 132px; margin-top: 10px; }
+  .cert-thumb img { height: 88px; }
+}
+
+/* ===== Clear text beside a clear photo (wide screens) =====
+   No frames: the veil over the photo is dense under the column of text and light
+   on the right, where the portrait shows. Texts are a little larger and brighter. */
+@media (min-width: 1101px) {
+  :root {
+    --scrim-bg: linear-gradient(90deg, rgba(var(--scrim-rgb), .96) 0%, rgba(var(--scrim-rgb), .94) 50%, rgba(var(--scrim-rgb), .62) 62%, rgba(var(--scrim-rgb), .26) 78%, rgba(var(--scrim-rgb), .34) 100%);
+    --fs-body: 1.06rem;
+    --fs-secondary: .98rem;
+  }
+  :root:not([data-theme="light"]) { --text-2: #e4ebf3; --muted: #bccbda; }
 }

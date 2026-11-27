@@ -18,12 +18,14 @@ export type Content = {
   title: string
   nav: Record<'home' | 'about' | 'expertise' | 'projects' | 'experience' | 'education' | 'certifications' | 'contact', string>
   ui: { switchLang: string; toLight: string; toDark: string; openMenu: string; closeMenu: string }
-  hero: { titleA: string; titleB: string; taglineA: string; taglineB: string }
-  about: { displayPre: string; displayHighlight: string; displayLine2: string; p1: string; p2: string; signatureRole: string }
+  hero: { role: string; headline: string; lead: string; projects: string; contact: string; portrait: string }
+  about: { displayPre: string; displayHighlight: string; displayLine2: string; paragraphs: string[]; signatureRole: string }
   expertise: { titleA: string; titleB: string; items: [title: string, desc: string][] }
   system: { titleA: string; titleB: string; note: string; nodes: Node[] }
   projects: { titleA: string; titleB: string; view: string; items: Project[] }
-  certifications: { titleA: string; titleB: string; items: [date: string, name: string, issuerAndType: string, extra: string][] }
+  // `image` is the file name (without extension) of the certificate picture in public/certificates.
+  // Leave it out for documents that must not be published.
+  certifications: { titleA: string; titleB: string; view: string; close: string; items: [date: string, name: string, issuerAndType: string, extra: string, image?: string][] }
   experience: { items: Experience[] }
   education: { formation: string; engagement: string; formationItems: Row[]; engagementItems: Engagement[] }
   stack: { titleA: string; titleB: string; toolsWord: string; groups: { name: string; tools: string[] }[] }
@@ -41,17 +43,23 @@ export const content: Record<Lang, Content> = {
     nav: { home: 'Accueil', about: 'À propos', expertise: 'Expertise', projects: 'Projets', experience: 'Expérience', education: 'Formation', certifications: 'Certifications', contact: 'Contact' },
     ui: { switchLang: 'Switch to English', toLight: 'Passer en mode clair', toDark: 'Passer en mode sombre', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu' },
     hero: {
-      titleA: 'Élève ingénieur',
-      titleB: 'Mécatronique',
-      taglineA: 'Explorer prototyper valider',
-      taglineB: 'construire ce qui n’existe pas encore',
+      role: 'Élève ingénieur mécatronique · ESPRIT Tunis',
+      headline: 'Des systèmes complets, de la carte électronique jusqu’au vol.',
+      lead: 'Systèmes embarqués, drones et robotique : conception mécanique, cartes sur mesure, firmware temps réel, IA embarquée, essais et validation.',
+      projects: 'Voir les projets',
+      contact: 'Me contacter',
+      portrait: 'Portrait d’Ahmed Ghfiri',
     },
     about: {
       displayPre: 'Je donne une forme ',
       displayHighlight: 'physique',
       displayLine2: 'aux systèmes intelligents.',
-      p1: 'Élève ingénieur en dernière année de mécatronique à ESPRIT, spécialisé en génie électromécanique et systèmes autonomes. Je conçois des machines qui perçoivent leur environnement, prennent des décisions et agissent avec précision.',
-      p2: 'De la cellule d’un drone VTOL à sa supervision temps réel, mon travail relie mécanique, électronique et logiciel pour créer des systèmes fiables.',
+      paragraphs: [
+        'Élève ingénieur en dernière année de génie électromécanique, spécialité mécatronique, à ESPRIT Tunis (programme accrédité EUR-ACE / CTI).',
+        'Je peux mener un système de bout en bout : conception mécanique, conception de carte, firmware temps réel, perception embarquée, supervision, essais et validation.',
+        'Parti d’une licence en génie mécanique, j’ai construit mes compétences en électronique, programmation embarquée, conception de cartes, simulation et IA projet après projet. Ce que je sais faire de mieux, c’est apprendre vite et aller jusqu’au prototype qui fonctionne.',
+        'Je recherche un stage de fin d’études de 6 mois en France, idéalement en laboratoire de recherche, avec pour objectif à long terme un doctorat en drones et navigation autonome.',
+      ],
       signatureRole: '— ingénieur en devenir',
     },
     expertise: {
@@ -114,12 +122,16 @@ export const content: Record<Lang, Content> = {
     certifications: {
       titleA: 'Certifications',
       titleB: 'et formations.',
+      view: 'Voir le certificat',
+      close: 'Fermer',
       items: [
-        ['9 octobre 2026', 'MATLAB Onramp', 'MathWorks · Formation en ligne terminée à 100 %', ''],
-        ['7 octobre 2026', 'Applications of AI for Predictive Maintenance', 'NVIDIA Deep Learning Institute · Certificat NVIDIA DLI', 'ID : FvnkGbXrSS6WbV9CjRXhzQ'],
-        ['Juin 2025', 'Bal des Projets, 12e édition', 'ESPRIT · Attestation de participation', ''],
-        ['Avril 2022', 'Certified SolidWorks Associate (CSWA) – Mechanical Design', 'Dassault Systèmes · Certification officielle', 'Score : 195/240 (seuil 165) · ID : C-5DJU3FYW6E'],
-        ['Avril 2022', 'Robotique (Arduino)', 'Elites Pro Academy, Béja · Certificat de formation accélérée', ''],
+        ['16 novembre 2026', 'SOLIDWORKS Design Professional (CSWP)', 'Dassault Systèmes · Certification officielle', 'ID : C-YJFB3XWRMU', 'cswp'],
+        ['13 novembre 2026', 'Generative AI with Diffusion Models', 'NVIDIA Deep Learning Institute · Certificat NVIDIA DLI', 'ID : hydCuEsvQwCNjfWodMvBiQ', 'nvidia-diffusion-models'],
+        ['9 octobre 2026', 'MATLAB Onramp', 'MathWorks · Formation en ligne terminée à 100 %', '', 'matlab-onramp'],
+        ['7 octobre 2026', 'Applications of AI for Predictive Maintenance', 'NVIDIA Deep Learning Institute · Certificat NVIDIA DLI', 'ID : FvnkGbXrSS6WbV9CjRXhzQ', 'nvidia-predictive-maintenance'],
+        ['Juin 2025', 'Bal des Projets, 12e édition', 'ESPRIT · Attestation de participation', '', 'bal-des-projets'],
+        ['Avril 2022', 'Certified SolidWorks Associate (CSWA) – Mechanical Design', 'Dassault Systèmes · Certification officielle', 'Score : 195/240 (seuil 165) · ID : C-5DJU3FYW6E', 'cswa'],
+        ['Avril 2022', 'Robotique (Arduino)', 'Elites Pro Academy, Béja · Certificat de formation accélérée', '', 'arduino-robotics'],
       ],
     },
     stack: {
@@ -168,17 +180,23 @@ export const content: Record<Lang, Content> = {
     nav: { home: 'Home', about: 'About', expertise: 'Expertise', projects: 'Projects', experience: 'Experience', education: 'Education', certifications: 'Certifications', contact: 'Contact' },
     ui: { switchLang: 'Passer en français', toLight: 'Switch to light mode', toDark: 'Switch to dark mode', openMenu: 'Open menu', closeMenu: 'Close menu' },
     hero: {
-      titleA: 'Mechatronics',
-      titleB: 'Engineering Student',
-      taglineA: 'Explore prototype validate',
-      taglineB: 'build what doesn’t exist yet',
+      role: 'Mechatronics engineering student · ESPRIT Tunis',
+      headline: 'Complete systems, from the circuit board all the way to flight.',
+      lead: 'Embedded systems, drones and robotics: mechanical design, custom PCBs, real-time firmware, embedded AI, testing and validation.',
+      projects: 'See the projects',
+      contact: 'Contact me',
+      portrait: 'Portrait of Ahmed Ghfiri',
     },
     about: {
       displayPre: 'I give a ',
       displayHighlight: 'physical',
       displayLine2: 'form to intelligent systems.',
-      p1: 'Final-year mechatronics engineering student at ESPRIT, specialised in electromechanical engineering and autonomous systems. I design machines that perceive their environment, make decisions and act with precision.',
-      p2: 'From the airframe of a VTOL drone to its real-time supervision, my work connects mechanics, electronics and software to build reliable systems.',
+      paragraphs: [
+        'Final-year engineering student in electromechanical engineering, mechatronics track, at ESPRIT Tunis (EUR-ACE / CTI accredited programme).',
+        'I can take a system from start to finish: mechanical design, board design, real-time firmware, embedded perception, supervision, testing and validation.',
+        'Starting from a bachelor’s degree in mechanical engineering, I built my skills in electronics, embedded programming, board design, simulation and AI project after project. What I do best is learn fast and go all the way to a working prototype.',
+        'I am looking for a 6-month final-year internship in France, ideally in a research laboratory, with the long-term goal of a PhD in drones and autonomous navigation.',
+      ],
       signatureRole: '— engineer in the making',
     },
     expertise: {
@@ -241,12 +259,16 @@ export const content: Record<Lang, Content> = {
     certifications: {
       titleA: 'Certifications',
       titleB: 'and training.',
+      view: 'View certificate',
+      close: 'Close',
       items: [
-        ['9 October 2026', 'MATLAB Onramp', 'MathWorks · Online course, 100% completed', ''],
-        ['7 October 2026', 'Applications of AI for Predictive Maintenance', 'NVIDIA Deep Learning Institute · NVIDIA DLI certificate', 'ID: FvnkGbXrSS6WbV9CjRXhzQ'],
-        ['June 2025', 'Bal des Projets, 12th edition', 'ESPRIT · Certificate of participation', ''],
-        ['April 2022', 'Certified SolidWorks Associate (CSWA) – Mechanical Design', 'Dassault Systèmes · Official certification', 'Score: 195/240 (pass mark 165) · ID: C-5DJU3FYW6E'],
-        ['April 2022', 'Robotics (Arduino)', 'Elites Pro Academy, Béja · Intensive course certificate', ''],
+        ['16 November 2026', 'SOLIDWORKS Design Professional (CSWP)', 'Dassault Systèmes · Official certification', 'ID: C-YJFB3XWRMU', 'cswp'],
+        ['13 November 2026', 'Generative AI with Diffusion Models', 'NVIDIA Deep Learning Institute · NVIDIA DLI certificate', 'ID: hydCuEsvQwCNjfWodMvBiQ', 'nvidia-diffusion-models'],
+        ['9 October 2026', 'MATLAB Onramp', 'MathWorks · Online course, 100% completed', '', 'matlab-onramp'],
+        ['7 October 2026', 'Applications of AI for Predictive Maintenance', 'NVIDIA Deep Learning Institute · NVIDIA DLI certificate', 'ID: FvnkGbXrSS6WbV9CjRXhzQ', 'nvidia-predictive-maintenance'],
+        ['June 2025', 'Bal des Projets, 12th edition', 'ESPRIT · Certificate of participation', '', 'bal-des-projets'],
+        ['April 2022', 'Certified SolidWorks Associate (CSWA) – Mechanical Design', 'Dassault Systèmes · Official certification', 'Score: 195/240 (pass mark 165) · ID: C-5DJU3FYW6E', 'cswa'],
+        ['April 2022', 'Robotics (Arduino)', 'Elites Pro Academy, Béja · Intensive course certificate', '', 'arduino-robotics'],
       ],
     },
     stack: {

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Ahmed Ghfiri — Style 04 · Verre & aurore</title>
+  <!--
+    MAQUETTE DE DESIGN 04 — « Verre & aurore »
+    Fichier autonome : il lit seulement la photo, les logos et les certificats de ../public/.
+    Le site actuel et le chatbot ne dépendent pas de ce fichier.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,dl,dd,figure,blockquote{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(var(--page,1160px),100% - 2*var(--gutter,24px));margin-inline:auto}
+.sec{padding-block:clamp(56px,8vw,104px)}
+.s-head{margin-bottom:clamp(24px,4vw,44px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.nav-links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{white-space:nowrap}
+.photo{width:100%;height:100%;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.stats dt{font-weight:700;font-size:2rem;line-height:1.1}
+.stats dd{margin-top:4px;font-size:.86rem}
+.about{display:grid;gap:24px}
+.about-text p+p{margin-top:14px}
+.pills,.tags,.top-skills{display:flex;flex-wrap:wrap;gap:8px}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.project{display:flex;flex-direction:column;gap:12px;min-width:0}
+.p-head{display:flex;flex-direction:column;gap:6px}
+.p-points,.j-points{display:grid;gap:6px;font-size:.93rem}
+.p-points li,.j-points li{position:relative;padding-left:18px}
+.p-points li::before,.j-points li::before{content:'';position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--accent)}
+.project .tags{margin-top:auto}
+.p-link{align-self:flex-start;font-weight:600}
+.jobs,.schools{display:grid;gap:16px}
+.job{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 24px}
+.j-org{display:block;margin-bottom:8px}
+.engage li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0}
+.top-skills li{display:inline-flex;align-items:center;gap:8px}
+.top-skills img{width:24px;height:24px;object-fit:contain}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.skill p{margin-top:6px;font-size:.92rem}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.cert{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;min-width:0}
+.cert img{width:100%;aspect-ratio:16/11;object-fit:cover;object-position:top;background:#fff}
+.cert span{font-size:.82rem}
+.contact-links{display:grid;gap:10px}
+.contact-links a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.contact-links b{overflow-wrap:anywhere}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:24px 0;font-size:.82rem}
+dialog.viewer{max-width:min(1100px,94vw);padding:0;border:0;border-radius:10px;background:#fff}
+dialog.viewer::backdrop{background:rgba(5,8,14,.85)}
+dialog.viewer img{max-height:86vh;width:auto}
+dialog.viewer form{position:absolute;top:10px;right:10px}
+dialog.viewer button{width:40px;height:40px;border:0;border-radius:50%;background:#111;color:#fff;cursor:pointer}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .job{grid-template-columns:1fr}
+  .engage li{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* ===== Style 04 — Verre & aurore ===== */
+:root{--bg:#0b0920;--ink:#f4f2ff;--muted:#bdb8da;--accent:#a78bfa;--teal:#5eead4;--pink:#f472b6;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.17);--page:1120px}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',Arial,sans-serif}
+h1,h2,h3,.stats dt,.brand,.headline,.p-no,.contact-links b{font-family:'Sora','Inter',sans-serif}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:-10vw;top:-12vw;background:#7c3aed}
+.aurora i:nth-child(2){width:40vw;height:40vw;right:-8vw;top:18vh;background:#06b6d4}
+.aurora i:nth-child(3){width:38vw;height:38vw;left:28vw;bottom:-18vw;background:#ec4899}
+.top{position:sticky;top:14px;z-index:5;display:flex;justify-content:center;padding-inline:12px}
+.nav{display:flex;align-items:center;gap:10px;max-width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(20,16,48,.66);backdrop-filter:blur(18px)}
+.brand{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--teal));color:#120f2b;font-weight:700;font-size:.85rem}
+.nav-links a{padding:8px 14px;border-radius:999px;color:var(--muted);font-size:.88rem}.nav-links a:hover{background:var(--glass);color:#fff}
+.hero{padding-block:clamp(40px,6vw,80px) clamp(24px,4vw,48px);text-align:center}
+.avatar{width:168px;height:168px;margin:0 auto 22px;padding:5px;border-radius:50%;background:conic-gradient(from 210deg,var(--accent),var(--teal),var(--pink),var(--accent))}
+.avatar img{border-radius:50%;object-position:54% center}
+.role{color:var(--teal);font-size:.86rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+h1{margin-top:10px;font-size:clamp(3rem,8.5vw,6.6rem);font-weight:700;line-height:1;letter-spacing:-.04em}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--teal) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.headline{margin:18px auto 0;max-width:24ch;font-size:clamp(1.3rem,2.6vw,2rem);font-weight:600;line-height:1.2}
+.lead{margin:16px auto 0;max-width:60ch;color:var(--muted)}
+.avail{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:.88rem;text-align:left}
+.avail i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(94,234,212,.25)}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.btn{padding:12px 22px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-weight:600}.btn.fill{border-color:transparent;background:linear-gradient(135deg,var(--accent),var(--teal));color:#120f2b}.btn:hover{filter:brightness(1.15)}
+.stats{margin-top:40px;text-align:left}.stats div{padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--glass);backdrop-filter:blur(14px)}.stats dt{background:linear-gradient(90deg,var(--accent),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}.stats dd{color:var(--muted)}
+.sec{padding-block:clamp(14px,2.2vw,24px)}
+.sec>.wrap{padding:clamp(22px,4vw,48px);border:1px solid var(--line);border-radius:32px;background:var(--glass);backdrop-filter:blur(18px)}
+.s-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.s-no{padding:2px 10px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--teal));color:#120f2b;font-size:.78rem;font-weight:700}
+.s-label{color:var(--teal);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+h2{flex-basis:100%;font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:600;line-height:1.12;letter-spacing:-.025em}
+h3{font-size:1.12rem;font-weight:600;line-height:1.3}
+.about{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.about-text{grid-row:span 2;color:var(--muted)}.about-text p:first-child{color:var(--ink);font-size:1.12rem}
+.pills li,.tags span{padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:.8rem;color:var(--muted)}
+.quote{padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,rgba(167,139,250,.28),rgba(94,234,212,.18))}.quote blockquote{font-family:'Sora',sans-serif;font-size:1.08rem;line-height:1.45}.quote figcaption{margin-top:12px;color:var(--muted);font-size:.84rem}
+.project{padding:22px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.05);transition:transform .25s,border-color .25s}.project:hover{transform:translateY(-4px);border-color:var(--accent)}
+.project:first-child{grid-column:1/-1;background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(6,182,212,.2))}.project:first-child .p-points{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 24px}
+.p-no{color:var(--teal);font-weight:700}
+.p-meta,.j-date,.sc-date{color:var(--teal);font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.p-points,.j-points,.j-body p,.school p,.skill p,.engage span{color:var(--muted)}
+.p-link{color:var(--accent)}.p-link:hover{color:var(--teal)}
+.sub{margin-bottom:14px;color:var(--pink);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}.schools+.sub{margin-top:26px}
+.job,.school,.skill{padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04)}.j-org{color:var(--accent);font-weight:600}
+.engage li{border-bottom:1px solid var(--line)}
+.top-skills{gap:10px;margin-bottom:22px}.top-skills li{padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.1);font-weight:600}.top-skills img{padding:3px;border-radius:6px;background:#f4f2ff}
+.cert{padding:10px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.05);transition:transform .25s}.cert:hover{transform:translateY(-4px)}.cert img{border-radius:10px}.cert b{font-size:.9rem;line-height:1.3}.cert span{color:var(--muted)}
+.contact-text{color:var(--muted)}.contact-text p+p{margin-top:12px}
+.contact-links a{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.05)}.contact-links a:hover{border-color:var(--teal)}.contact-links small{color:var(--muted)}
+.foot{color:var(--muted)}
+@media (max-width:900px){.about{grid-template-columns:1fr}.about-text{grid-row:auto}}
+  </style>
+</head>
+<body class="verre">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top"><nav class="nav" aria-label="Sections"><a class="brand" href="#accueil">AG</a><div class="nav-links"><a href="#profil">Profil</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></div></nav></header>
+<main>
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <figure class="avatar"><img class="photo" src="../public/frames/frame_120.jpg" alt="Portrait d’Ahmed Ghfiri" width="1280" height="720" /></figure>
+    <p class="role">Élève ingénieur mécatronique · ESPRIT Tunis</p>
+    <h1>Ahmed <span>Ghfiri</span></h1>
+    <p class="headline">Des systèmes complets, de la carte électronique jusqu’au vol.</p>
+    <p class="lead">Systèmes embarqués, drones et robotique : conception mécanique, cartes sur mesure, firmware temps réel, IA embarquée, essais et validation.</p>
+    <p class="avail"><i></i>Disponible — PFE de 6 mois en France, début entre décembre 2026 et avril 2027</p>
+    <div class="btns"><a class="btn fill" href="#projets">Découvrir les projets</a><a class="btn" href="mailto:ahmedghfiri1@gmail.com">Écrire un e-mail</a></div>
+    <dl class="stats"><div><dt>1er</dt><dd>de promotion en systèmes embarqués (1re et 2e année ingénieur)</dd></div><div><dt>9e / 33</dt><dd>classement général 2025-2026</dd></div><div><dt>3</dt><dd>projets majeurs open source</dd></div><div><dt>5</dt><dd>stages en entreprise (2022 – 2026)</dd></div><div><dt>7</dt><dd>certifications : Dassault Systèmes, NVIDIA, MathWorks…</dd></div></dl>
+  </div>
+</section>
+<section id="projets" class="sec sec-projets "><div class="wrap"><header class="s-head"><span class="s-no">01</span><span class="s-label">Projets</span><h2>Du concept au prototype qui fonctionne.</h2></header><div class="s-body"><div class="projects"><article class="project"><span class="p-no">01</span><div class="p-head"><span class="p-meta">Projet CDIO · ESPRIT · 2025 – 2026</span><h3>AquaWing — Drone VTOL autonome de sauvetage en mer</h3></div><p class="p-sum">Un drone qui patrouille en mer, détecte les victimes par IA (RGB + thermique) et largue automatiquement une bouée de sauvetage.</p><ul class="p-points"><li>Cellule VTOL sous SolidWorks, simulation aérodynamique (ANSYS) et structurelle (Abaqus)</li><li>Firmware de vol temps réel sur STM32 en C/C++, PID réglables en vol</li><li>Navigation GPS autonome par waypoints et largage d’une bouée CO2</li><li>Détection de victimes YOLO / OpenCV, alerte au-delà de 85 % de confiance</li><li>Station sol temps réel : télémétrie, double flux vidéo, réglage des gains</li></ul><div class="tags"><span>STM32</span><span>C/C++</span><span>Raspberry Pi</span><span>YOLO</span><span>OpenCV</span><span>SolidWorks</span><span>ANSYS</span><span>FastAPI</span></div><a class="p-link" href="https://github.com/Ahmedmecatronique/AquaWing" target="_blank" rel="noreferrer">Code sur GitHub ↗</a></article><article class="project"><span class="p-no">02</span><div class="p-head"><span class="p-meta">Projet personnel · 2025 – 2026</span><h3>Bras manipulateur 6 axes — ROS 2 / STM32</h3></div><p class="p-sum">Pile de contrôle complète, de la cinématique inverse au firmware temps réel, avec jumeau numérique 3D et vision.</p><ul class="p-points"><li>10 nœuds ROS 2 Humble, trajectoires quintiques à 100 Hz</li><li>IK analytique 8 configurations, gestion des singularités</li><li>STM32 + FreeRTOS + micro-ROS : PID 1 kHz, pas à 20 kHz sur 6 axes</li><li>54 tests unitaires, une seule source de vérité (<code>robot.yaml</code>)</li></ul><div class="tags"><span>ROS 2 Humble</span><span>STM32F446</span><span>FreeRTOS</span><span>micro-ROS</span><span>PySide6</span><span>ArUco</span></div><a class="p-link" href="https://github.com/Ahmedmecatronique/robot-6-axe-ros" target="_blank" rel="noreferrer">Code sur GitHub ↗</a></article><article class="project"><span class="p-no">03</span><div class="p-head"><span class="p-meta">Personnel · 2025 – 2026</span><h3>Contrôleur de vol quadricoptère en virgule fixe</h3></div><p class="p-sum">Firmware de vol complet sur un microcontrôleur sans FPU, entièrement en virgule fixe. Boucle PID à 3 000 Hz.</p><div class="tags"><span>STM32F103</span><span>C</span><span>PID</span><span>IMU</span><span>nRF24</span></div><a class="p-link" href="https://github.com/Ahmedmecatronique/firmware_drone_manuel_stm32f103c8t6" target="_blank" rel="noreferrer">Code sur GitHub ↗</a></article><article class="project"><span class="p-no">04</span><div class="p-head"><span class="p-meta">Stage R&amp;D · TECHNOZOR · 2026</span><h3>Contrôleur de vol STM32 custom + drone sous-marin</h3></div><p class="p-sum">Carte de contrôle de vol conçue de zéro, mise en service bare metal et validée en vol, puis portée sur un drone sous-marin.</p><div class="tags"><span>Altium Designer</span><span>KiCad</span><span>PixHawk</span><span>Bare metal</span><span>AUV</span></div></article><article class="project"><span class="p-no">05</span><div class="p-head"><span class="p-meta">Stage · COFICAB · 2024</span><h3>Machine d’irradiation de câbles automatisée</h3></div><p class="p-sum">Conception complète d’une machine sous SolidWorks et remplacement d’une procédure manuelle par un contrôle automatisé.</p><div class="tags"><span>SolidWorks</span><span>Raspberry Pi 5</span><span>Automatisation</span></div></article></div></div></div></section>
+<section id="competences" class="sec sec-competences "><div class="wrap"><header class="s-head"><span class="s-no">02</span><span class="s-label">Compétences</span><h2>La chaîne complète, du schéma au vol.</h2></header><div class="s-body"><ul class="top-skills"><li><img src="../public/logos/stmicroelectronics.svg" alt="" />STM32</li><li><img src="../public/logos/cplusplus.svg" alt="" />C / C++</li><li><img src="../public/logos/freertos.png" alt="" />FreeRTOS</li><li><img src="../public/logos/ros.svg" alt="" />ROS 2</li><li><img src="../public/logos/altiumdesigner.svg" alt="" />Altium</li><li><img src="../public/logos/kicad.svg" alt="" />KiCad</li><li><img src="../public/logos/solidworks.png" alt="" />SolidWorks</li><li><img src="../public/logos/opencv.svg" alt="" />OpenCV / YOLO</li><li><img src="../public/logos/python.svg" alt="" />Python</li></ul><div class="skills"><div class="skill"><h3>Logiciel embarqué</h3><p>C, C++, bare metal, HAL, STM32CubeIDE, ARM Cortex-M, FreeRTOS, micro-ROS, temps réel, virgule fixe, basse consommation</p></div><div class="skill"><h3>Microcontrôleurs &amp; cartes</h3><p>STM32 (F446, F103), Raspberry Pi 3/4/5, ESP32, Arduino, FPGA</p></div><div class="skill"><h3>Conception de cartes</h3><p>Altium Designer, KiCad, routage multicouche, fabrication, assemblage, bring-up, alimentation Li-Po/LDO, thermique &amp; CEM</p></div><div class="skill"><h3>Communication</h3><p>UART, SPI, I2C, CAN, nRF24, TCP/IP, WebSocket, DDS, conception de trames</p></div><div class="skill"><h3>Robotique &amp; contrôle</h3><p>ROS 2 Humble, PID, boucle fermée, trajectoires, cinématique directe/inverse, fusion IMU/GPS/baro/magnéto, PixHawk</p></div><div class="skill"><h3>IA &amp; vision</h3><p>OpenCV, YOLO, vision thermique, fusion RGB/thermique, IA embarquée, ArUco, calibration caméra et main-œil</p></div><div class="skill"><h3>CAO mécanique</h3><p>SolidWorks (niveau avancé — CSWA &amp; CSWP), CATIA V5, conception orientée fabrication, conception étanche et modulaire</p></div><div class="skill"><h3>Simulation &amp; calcul</h3><p>MATLAB / Simulink, Abaqus (FEA), ANSYS (CFD), HyperMesh, OptiStruct, FluidSIM, RDM</p></div><div class="skill"><h3>Automatisme industriel</h3><p>Siemens TIA Portal, PLCSIM, automates Siemens, SCADA</p></div><div class="skill"><h3>Électronique numérique</h3><p>VHDL (RTL, FSM), QuestaSim, Intel Quartus</p></div><div class="skill"><h3>Logiciel &amp; web</h3><p>Python, FastAPI, SQLite, JWT, HTML/CSS/JS, PySide6/Qt, OpenGL, Docker, Linux, Git</p></div><div class="skill"><h3>Essais &amp; méthode</h3><p>Plans d’essais, bancs de test, debug sur cible (SWD), analyse de traces, tests unitaires, démarche CDIO</p></div></div></div></div></section>
+<section id="profil" class="sec sec-profil "><div class="wrap"><header class="s-head"><span class="s-no">03</span><span class="s-label">Profil</span><h2>Un profil hybride : mécanique, électronique, logiciel et IA.</h2></header><div class="s-body"><div class="about"><div class="about-text"><p>Élève ingénieur en dernière année de génie électromécanique, spécialité mécatronique, à ESPRIT Tunis (programme accrédité EUR-ACE / CTI).</p><p>Je peux mener un système de bout en bout : conception mécanique, conception de carte, firmware temps réel, perception embarquée, supervision, essais et validation.</p><p>Parti d’une licence en génie mécanique, j’ai construit mes compétences en électronique, programmation embarquée, conception de cartes, simulation et IA projet après projet. Ce que je sais faire de mieux, c’est apprendre vite et aller jusqu’au prototype qui fonctionne.</p><p>Je recherche un stage de fin d’études de 6 mois en France, idéalement en laboratoire de recherche, avec pour objectif à long terme un doctorat en drones et navigation autonome.</p></div><ul class="pills"><li>Autonomie</li><li>Rigueur</li><li>Curiosité</li><li>Apprentissage rapide</li><li>Goût du terrain</li><li>Travail en équipe pluridisciplinaire</li></ul><figure class="quote"><blockquote>Ahmed a su démontrer de solides compétences techniques, un grand sérieux, ainsi qu’une remarquable capacité d’adaptation.</blockquote><figcaption><b>Wafa Gritli</b> — enseignante-formatrice, ESPRIT<br />Lettre de recommandation, octobre 2026</figcaption></figure></div></div></div></section>
+<section id="parcours" class="sec sec-parcours "><div class="wrap"><header class="s-head"><span class="s-no">04</span><span class="s-label">Parcours</span><h2>Cinq stages, de l’atelier d’usinage au drone en vol.</h2></header><div class="s-body"><div class="split"><div><p class="sub">Expérience</p><div class="jobs"><article class="job"><span class="j-date">Juil. – août 2026 · 2 mois</span><div class="j-body"><h3>Stagiaire R&amp;D drones et systèmes embarqués</h3><span class="j-org">TECHNOZOR, Tunis</span><ul class="j-points"><li>Deux contrôleurs de vol sur la même cellule : PixHawk et carte STM32 entièrement custom (Altium Designer, KiCad)</li><li>Mise en service bare metal : horloges, drivers I2C / SPI / UART, ADC + DMA, PWM</li><li>Validation comparative sur banc, jusqu’à la validation en vol</li><li>Châssis étanche et portage sur un drone sous-marin autonome (AUV)</li></ul></div></article><article class="job"><span class="j-date">2025 · 1,5 mois</span><div class="j-body"><h3>Stagiaire ingénieur</h3><span class="j-org">STEG, Tunis</span><p>Cartographie du réseau national de distribution électrique : topologie HT / MT / BT et postes de transformation.</p></div></article><article class="job"><span class="j-date">Févr. – mai 2024 · 4 mois</span><div class="j-body"><h3>Stagiaire, département Maintenance</h3><span class="j-org">COFICAB, Tunis</span><p>Conception SolidWorks d’une machine d’irradiation de câbles et automatisation de la procédure sur Raspberry Pi 5, conforme aux normes de radiation industrielle.</p></div></article><article class="job"><span class="j-date">Janv. – févr. 2023 · 1 mois</span><div class="j-body"><h3>Stagiaire automatisation</h3><span class="j-org">Société Nouvelle du Liège, Tabarka</span><p>Systèmes automatisés et programmation d’automates (PLC).</p></div></article><article class="job"><span class="j-date">Janv. – févr. 2022 · 1 mois</span><div class="j-body"><h3>Stagiaire d’initiation</h3><span class="j-org">Entreprise de Mécanique Générale, Tabarka</span><p>Techniques d’usinage et fabrication mécanique en atelier.</p></div></article></div></div><div><p class="sub">Formation</p><div class="schools"><div class="school"><span class="sc-date">2024 – 2027</span><h3>ESPRIT — Tunis</h3><p>Diplôme d’ingénieur en génie électromécanique, spécialité mécatronique (EUR-ACE / CTI). Dernière année.</p></div><div class="school"><span class="sc-date">2021 – 2024</span><h3>ISET Béja</h3><p>Licence en génie mécanique, spécialité mécatronique. Mention Assez bien.</p></div><div class="school"><span class="sc-date">2021</span><h3>Lycée de Tabarka</h3><p>Baccalauréat technique.</p></div></div><p class="sub">Engagement</p><ul class="engage"><li><b>Club Aéro ESPRIT</b><span>Vice-président (2025-2026) : avions RC et drones de compétition</span></li><li><b>IEEE</b><span>Membre depuis 2024</span></li><li><b>Formateur Arduino</b><span>Initiation à la programmation pour enfants, en association</span></li></ul></div></div></div></div></section>
+<section id="certifications" class="sec sec-certifications "><div class="wrap"><header class="s-head"><span class="s-no">05</span><span class="s-label">Certifications</span><h2>Certifications et attestations.</h2></header><div class="s-body"><div class="certs"><button class="cert" type="button" data-full="../public/certificates/cswp.webp"><img src="../public/certificates/cswp-thumb.webp" alt="" /><b>SOLIDWORKS Design Professional (CSWP)</b><span>Dassault Systèmes · 16 nov. 2026</span></button><button class="cert" type="button" data-full="../public/certificates/nvidia-diffusion-models.webp"><img src="../public/certificates/nvidia-diffusion-models-thumb.webp" alt="" /><b>Generative AI with Diffusion Models</b><span>NVIDIA DLI · 13 nov. 2026</span></button><button class="cert" type="button" data-full="../public/certificates/matlab-onramp.webp"><img src="../public/certificates/matlab-onramp-thumb.webp" alt="" /><b>MATLAB Onramp</b><span>MathWorks · 9 oct. 2026</span></button><button class="cert" type="button" data-full="../public/certificates/nvidia-predictive-maintenance.webp"><img src="../public/certificates/nvidia-predictive-maintenance-thumb.webp" alt="" /><b>Applications of AI for Predictive Maintenance</b><span>NVIDIA DLI · 7 oct. 2026</span></button><button class="cert" type="button" data-full="../public/certificates/bal-des-projets.webp"><img src="../public/certificates/bal-des-projets-thumb.webp" alt="" /><b>Bal des Projets, 12e édition</b><span>ESPRIT · juin 2025</span></button><button class="cert" type="button" data-full="../public/certificates/cswa.webp"><img src="../public/certificates/cswa-thumb.webp" alt="" /><b>Certified SOLIDWORKS Associate (CSWA)</b><span>Dassault Systèmes · avr. 2022 · 195/240</span></button><button class="cert" type="button" data-full="../public/certificates/arduino-robotics.webp"><img src="../public/certificates/arduino-robotics-thumb.webp" alt="" /><b>Robotique Arduino</b><span>Elites Pro Academy, Béja · avr. 2022</span></button></div></div></div></section>
+<section id="contact" class="sec sec-contact "><div class="wrap"><header class="s-head"><span class="s-no">06</span><span class="s-label">Contact</span><h2>Construisons la suite ensemble.</h2></header><div class="s-body"><div class="split"><div class="contact-text"><p>Je recherche un stage de fin d’études de 6 mois en France : systèmes embarqués, drones, robotique ou automatisation, idéalement en laboratoire de recherche.</p><p><b>Langues :</b> Arabe (maternelle) · Français (C1) · Anglais (B2)</p></div><div class="contact-links"><a href="mailto:ahmedghfiri1@gmail.com"><small>E-mail</small><b>ahmedghfiri1@gmail.com</b></a><a href="https://wa.me/21650822198" target="_blank" rel="noreferrer"><small>Téléphone / WhatsApp</small><b>+216 50 822 198</b></a><a href="https://www.linkedin.com/in/ahmed-ghfiri-63baa0298/" target="_blank" rel="noreferrer"><small>LinkedIn</small><b>ahmed-ghfiri</b></a><a href="https://github.com/Ahmedmecatronique" target="_blank" rel="noreferrer"><small>GitHub</small><b>Ahmedmecatronique</b></a></div></div></div></div></section>
+</main>
+<footer class="foot wrap"><span>© 2026 Ahmed Ghfiri · Élève ingénieur en mécatronique</span><span>Maquette 04 — Verre & aurore</span></footer>
+<dialog class="viewer" id="viewer" aria-label="Certificat"><form method="dialog"><button aria-label="Fermer">✕</button></form><img src="" alt="Certificat" /></dialog>
+<script>
+// Certificats en grand
+const viewer = document.getElementById('viewer')
+const viewerImage = viewer.querySelector('img')
+document.querySelectorAll('.cert').forEach(card => card.addEventListener('click', () => {
+  viewerImage.src = card.dataset.full
+  viewerImage.alt = card.querySelector('b').textContent
+  viewer.showModal()
+}))
+viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close() })
+</script>
+</body>
+</html>

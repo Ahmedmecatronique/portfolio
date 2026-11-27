@@ -137,6 +137,21 @@ Pour changer un texte, modifie-le **dans les deux blocs**.
    ```
    Sans logo, l'outil affiche automatiquement sa première lettre dans un carré cyan.
 
+### Ajouter l'image d'un certificat
+
+La section Certifications affiche une miniature par certificat ; au survol, l'image apparaît
+en grand à droite, et un clic l'ouvre en plein écran. Seules des images sont publiées,
+jamais les PDF.
+
+1. Mets deux images dans `public/certificates/` : `nom.webp` (environ 1600 px de large) et
+   `nom-thumb.webp` (environ 360 px).
+2. Dans `src/i18n.ts`, ajoute `'nom'` en 5e valeur de la ligne du certificat (FR et EN).
+   Sans cette valeur, la ligne s'affiche sans image.
+
+**Avant de publier une image, masque toute donnée personnelle** (numéro de CIN, date de
+naissance, adresse). Les relevés de notes, diplômes, passeport et documents ISET / ESPRIT
+ne sont pas publiés.
+
 ### Couleurs, polices et tailles
 
 Toutes les valeurs sont regroupées en haut de **`src/index.css`**, dans `:root`
