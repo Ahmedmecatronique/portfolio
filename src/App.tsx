@@ -3,7 +3,8 @@ import {
   Activity, ArrowUpRight, Bot, ChevronDown, Cpu, Crosshair,
   MapPin, Menu, Moon, Radio, Sun, X, Zap,
 } from 'lucide-react'
-import { content, type Lang } from './i18n'
+import { content, projectInfo, type Lang } from './i18n'
+import ChatWidget from './ChatWidget'
 
 type Theme = 'dark' | 'light'
 
@@ -19,12 +20,6 @@ const WhatsAppLogo = () => (
 )
 
 const nodeIcons = [Crosshair, Cpu, Bot, Zap, Radio]
-const projectInfo: { number: string; title: Record<Lang, string>; link?: string }[] = [
-  { number: '01', title: { fr: 'AquaWing', en: 'AquaWing' }, link: 'https://github.com/Ahmedmecatronique/AquaWing' },
-  { number: '02', title: { fr: 'Bras manipulateur 6 axes', en: '6-axis robotic arm' }, link: 'https://github.com/Ahmedmecatronique/robot-6-axe-ros' },
-  { number: '03', title: { fr: 'Flotte multi-drones', en: 'Multi-drone fleet' } },
-  { number: '04', title: { fr: 'Machine d’irradiation', en: 'Irradiation machine' } },
-]
 // Full-colour brand logos in public/logos: Devicon originals, Simple Icons filled with
 // the official brand colour, or PNGs cropped from the owner's logo folder.
 // Tools without a logo keep their initial.
@@ -253,6 +248,7 @@ function App() {
         <section id="contact" className="section-wrap contact-section"><div className="contact-content"><h2>{t.contact.titleA}<br /><span>{t.contact.titleB}</span></h2><p className="contact-lead">{t.contact.lead}</p><a className="contact-email" href="mailto:ahmedghfiri1@gmail.com">ahmedghfiri1@gmail.com <ArrowUpRight size={20} /></a><div className="contact-meta"><a href="https://wa.me/21650822198" target="_blank" rel="noreferrer"><WhatsAppLogo /> +216 50 822 198</a><span><MapPin size={16} /> {t.contact.location}</span><a href="https://github.com/Ahmedmecatronique" target="_blank" rel="noreferrer"><GitHubLogo /> github.com/AhmedMecatronique</a><a href="https://www.linkedin.com/in/ahmed-ghfiri-63baa0298/" target="_blank" rel="noreferrer"><LinkedInLogo /> LinkedIn</a></div><div className="contact-languages">{t.contact.languages}</div><div className="contact-availability"><span className="live-dot" />{t.contact.availability}</div></div></section>
       </main>
       <footer><span>{t.footer.text}</span></footer>
+      <ChatWidget lang={lang} />
     </div>
   )
 }

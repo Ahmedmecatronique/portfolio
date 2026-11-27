@@ -6,6 +6,14 @@ type Experience = { year: string; role: string; meta: string[]; desc: string }
 type Row = [period: string, name: string, detail: string, note: string]
 type Engagement = [name: string, period: string, role: string]
 
+// Project titles and GitHub links, in the same order as `projects.items` below.
+export const projectInfo: { number: string; title: Record<Lang, string>; link?: string }[] = [
+  { number: '01', title: { fr: 'AquaWing', en: 'AquaWing' }, link: 'https://github.com/Ahmedmecatronique/AquaWing' },
+  { number: '02', title: { fr: 'Bras manipulateur 6 axes', en: '6-axis robotic arm' }, link: 'https://github.com/Ahmedmecatronique/robot-6-axe-ros' },
+  { number: '03', title: { fr: 'Flotte multi-drones', en: 'Multi-drone fleet' } },
+  { number: '04', title: { fr: 'Machine d’irradiation', en: 'Irradiation machine' } },
+]
+
 export type Content = {
   title: string
   nav: Record<'home' | 'about' | 'expertise' | 'projects' | 'experience' | 'education' | 'certifications' | 'contact', string>
@@ -21,6 +29,10 @@ export type Content = {
   stack: { titleA: string; titleB: string; toolsWord: string; groups: { name: string; tools: string[] }[] }
   contact: { titleA: string; titleB: string; lead: string; location: string; languages: string; availability: string }
   footer: { text: string }
+  chat: {
+    launcher: string; open: string; close: string; title: string; subtitle: string; welcome: string
+    placeholder: string; send: string; typing: string; reset: string; disclaimer: string; suggestions: string[]
+  }
 }
 
 export const content: Record<Lang, Content> = {
@@ -135,6 +147,20 @@ export const content: Record<Lang, Content> = {
       availability: 'Disponible pour un PFE de 6 mois en France, dès décembre 2026',
     },
     footer: { text: '© 2026 Ahmed Ghfiri · Élève ingénieur en mécatronique & systèmes autonomes' },
+    chat: {
+      launcher: 'Une question ?',
+      open: 'Ouvrir l’assistant',
+      close: 'Fermer l’assistant',
+      title: 'Assistant d’Ahmed',
+      subtitle: 'Profil, projets, compétences, disponibilité',
+      welcome: 'Bonjour ! Je suis l’assistant virtuel de ce portfolio. Posez-moi vos questions sur le profil d’Ahmed Ghfiri : parcours, projets, compétences, disponibilité ou contact.',
+      placeholder: 'Posez votre question…',
+      send: 'Envoyer',
+      typing: 'L’assistant écrit…',
+      reset: 'Nouvelle conversation',
+      disclaimer: 'Assistant automatique : réponses basées sur le contenu de ce portfolio. Pour toute confirmation, contactez Ahmed directement.',
+      suggestions: ['Quel est son profil ?', 'Est-il disponible pour un stage ?', 'Quels sont ses projets ?', 'Quelles sont ses compétences ?', 'Comment le contacter ?'],
+    },
   },
 
   en: {
@@ -248,5 +274,19 @@ export const content: Record<Lang, Content> = {
       availability: 'Available for a 6-month final-year project in France from December 2026',
     },
     footer: { text: '© 2026 Ahmed Ghfiri · Mechatronics & Autonomous Systems Engineering Student' },
+    chat: {
+      launcher: 'Any questions?',
+      open: 'Open the assistant',
+      close: 'Close the assistant',
+      title: 'Ahmed’s assistant',
+      subtitle: 'Profile, projects, skills, availability',
+      welcome: 'Hello! I am the virtual assistant of this portfolio. Ask me anything about Ahmed Ghfiri’s profile: background, projects, skills, availability or contact details.',
+      placeholder: 'Ask your question…',
+      send: 'Send',
+      typing: 'The assistant is typing…',
+      reset: 'New conversation',
+      disclaimer: 'Automated assistant: answers are based on the content of this portfolio. For confirmation, please contact Ahmed directly.',
+      suggestions: ['What is his profile?', 'Is he available for an internship?', 'What are his projects?', 'What are his skills?', 'How can I contact him?'],
+    },
   },
 }
