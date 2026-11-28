@@ -4,7 +4,7 @@
 //   ANTHROPIC_API_KEY  required — without it this endpoint answers 204 (nothing to
 //                      say) and the site uses its built-in answers (src/chat/localAnswers.ts)
 import Anthropic from '@anthropic-ai/sdk'
-import { buildProfileText, contactInfo } from '../src/chat/profile'
+import { buildProfileText, contactInfo } from '../src/chat/profile.js'
 import type { Lang } from '../src/i18n'
 
 // Runs on Vercel's Node.js runtime: the Anthropic SDK needs modules the Edge runtime lacks.

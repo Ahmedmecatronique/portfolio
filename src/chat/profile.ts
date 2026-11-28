@@ -2,7 +2,7 @@
 // The facts themselves live in src/chat/knowledge/knowledge.fr.md (and its
 // English translation knowledge.en.md): edit those files, not this one.
 import type { Lang } from '../i18n'
-import { knowledgeText } from './knowledge'
+import { knowledgeText } from './knowledge.js'
 
 // Same contact details as the Contact section of App.tsx.
 export const contactInfo = {

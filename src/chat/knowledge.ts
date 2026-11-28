@@ -7,7 +7,7 @@
 //   - the sections listed in HIDDEN_SECTIONS (notes for building the site)
 //   - the notes written as "> …" quotes, except real quotations (« … », “…”, — author)
 import type { Lang } from '../i18n'
-import { knowledgeSource } from './knowledge.generated'
+import { knowledgeSource } from './knowledge.generated.js'
 
 export type Block = {
   kind: 'text' | 'bullet' | 'row' | 'quote'
