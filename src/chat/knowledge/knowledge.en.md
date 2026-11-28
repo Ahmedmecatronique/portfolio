@@ -1,12 +1,12 @@
 ---
 nom: Ahmed Ghfiri
 titre: Mechatronics engineering student — Embedded systems · Drones · Robotics
-localisation: Tunis, Tunisia (open to relocating to France)
+localisation: Tunis, Tunisia
 email: ahmedghfiri1@gmail.com
 telephone: "+216 50 822 198"
 github: https://github.com/Ahmedmecatronique
 linkedin: "[TO COMPLETE]"
-disponibilite: 6-month final-year internship (PFE), flexible start between December 2026 and April 2027
+disponibilite: 6-month final-year internship (PFE), starting January 2027
 langues: [Arabic (native), French (C1), English (B2)]
 mis_a_jour: 2026-11-27
 ---
@@ -31,7 +31,7 @@ Mechatronics engineering student — Embedded systems, drones & robotics. I buil
 
 **Suggested action buttons**
 - See my projects → `#projets`
-- Download my CV → `/cv/Ahmed_Ghfiri_CV.pdf`
+- Download my CV → `/cv/Ahmed_Ghfiri_CV_EN.pdf`
 - GitHub → https://github.com/Ahmedmecatronique
 - Contact me → `mailto:ahmedghfiri1@gmail.com`
 
@@ -43,7 +43,7 @@ Final-year engineering student in electromechanical engineering, mechatronics tr
 
 Starting from a bachelor's degree in mechanical engineering, I built my skills in electronics, embedded programming, board design, simulation and AI project after project. What I do best is learn fast and go all the way to a working prototype.
 
-**I am looking for** a 6-month final-year internship in France (embedded systems, drones, robotics, automation), ideally in a research laboratory, with the long-term goal of a PhD in drones and autonomous navigation.
+**I am looking for** a 6-month final-year internship (embedded systems, drones, robotics, automation), ideally in a research laboratory, with the long-term goal of a PhD in robotics and autonomous systems, especially drones.
 
 **Qualities**: autonomy, rigour, curiosity, fast learning, a taste for hands-on work, communication with multidisciplinary teams (mechanics, electronics, software).
 
@@ -162,7 +162,7 @@ Starting from a bachelor's degree in mechanical engineering, I built my skills i
 - Key subjects: advanced embedded systems, microcomputing and real time, FPGA and VHDL, embedded electronics, electronic CAD, control engineering
 
 ### ISET Béja · 2021 – 2024
-**Bachelor's degree in mechanical engineering, mechatronics track** — with honours ("Assez bien")
+**Bachelor's degree in mechanical engineering, mechatronics track**
 
 ### Tabarka High School · 2021
 **Technical baccalaureate**
@@ -246,8 +246,8 @@ Context: university embedded-systems project on STM32F4 — integration of senso
 - **Phone**: +216 50 822 198
 - **GitHub**: https://github.com/Ahmedmecatronique
 - **LinkedIn**: `[TO COMPLETE]`
-- **Location**: Tunis, Tunisia — open to relocating to France
-- **Availability**: 6-month final-year internship, starting between December 2026 and April 2027
+- **Location**: Tunis, Tunisia
+- **Availability**: 6-month final-year internship, starting January 2027
 
 ---
 
@@ -255,7 +255,7 @@ Context: university embedded-systems project on STM32F4 — integration of senso
 
 - **Title**: Ahmed Ghfiri — Mechatronics engineer | Embedded systems, drones, robotics
 - **Description**: Portfolio of Ahmed Ghfiri, mechatronics engineering student: AquaWing autonomous VTOL drone, ROS 2 6-axis robotic arm, STM32 flight-controller boards.
-- **Keywords**: embedded systems, STM32, drones, UAV, robotics, ROS 2, FreeRTOS, mechatronics, PCB, SolidWorks, final-year internship France
+- **Keywords**: embedded systems, STM32, drones, UAV, robotics, ROS 2, FreeRTOS, mechatronics, PCB, SolidWorks, final-year internship
 
 ---
 

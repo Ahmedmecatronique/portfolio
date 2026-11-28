@@ -1,12 +1,12 @@
 ---
 nom: Ahmed Ghfiri
 titre: Élève ingénieur mécatronique — Systèmes embarqués · Drones · Robotique
-localisation: Tunis, Tunisie (mobile en France)
+localisation: Tunis, Tunisie
 email: ahmedghfiri1@gmail.com
 telephone: "+216 50 822 198"
 github: https://github.com/Ahmedmecatronique
 linkedin: "[À COMPLÉTER]"
-disponibilite: Stage de fin d'études (PFE) de 6 mois, début flexible entre décembre 2026 et avril 2027
+disponibilite: Stage de fin d'études (PFE) de 6 mois, à partir de janvier 2027
 langues: [Arabe (maternelle), Français (C1), Anglais (B2)]
 mis_a_jour: 2026-11-27
 ---
@@ -31,7 +31,7 @@ Mechatronics engineering student — Embedded systems, drones & robotics. I buil
 
 **Boutons d'action suggérés**
 - Voir mes projets → `#projets`
-- Télécharger mon CV → `/cv/Ahmed_Ghfiri_CV.pdf`
+- Télécharger mon CV → `/cv/Ahmed_Ghfiri_CV_FR.pdf`
 - GitHub → https://github.com/Ahmedmecatronique
 - Me contacter → `mailto:ahmedghfiri1@gmail.com`
 
@@ -43,7 +43,7 @@ Mechatronics engineering student — Embedded systems, drones & robotics. I buil
 
 Parti d'une licence en génie mécanique, j'ai construit mes compétences en électronique, programmation embarquée, conception de cartes, simulation et IA projet après projet. Ce que je sais faire de mieux, c'est apprendre vite et aller jusqu'au prototype qui fonctionne.
 
-**Je recherche** un stage de fin d'études de 6 mois en France (systèmes embarqués, drones, robotique, automatisation), idéalement en laboratoire de recherche, avec pour objectif à long terme un doctorat en drones et navigation autonome.
+**Je recherche** un stage de fin d'études de 6 mois (systèmes embarqués, drones, robotique, automatisation), idéalement en laboratoire de recherche, avec pour objectif à long terme un doctorat en robotique et systèmes autonomes, en particulier les drones.
 
 **Qualités** : autonomie, rigueur, curiosité, apprentissage rapide, goût du terrain, communication avec des équipes pluridisciplinaires (mécanique, électronique, logiciel).
 
@@ -162,7 +162,7 @@ Parti d'une licence en génie mécanique, j'ai construit mes compétences en él
 - Matières clés : systèmes embarqués avancés, micro-informatique et temps réel, FPGA et VHDL, électronique embarquée, CAO électronique, automatique
 
 ### ISET Béja · 2021 – 2024
-**Licence en génie mécanique, spécialité mécatronique** — mention Assez bien
+**Licence en génie mécanique, spécialité mécatronique**
 
 ### Lycée de Tabarka · 2021
 **Baccalauréat technique**
@@ -246,8 +246,8 @@ Contexte : projet universitaire de systèmes embarqués sur STM32F4 — intégra
 - **Téléphone** : +216 50 822 198
 - **GitHub** : https://github.com/Ahmedmecatronique
 - **LinkedIn** : `[À COMPLÉTER]`
-- **Localisation** : Tunis, Tunisie — mobile en France
-- **Disponibilité** : PFE de 6 mois, début entre décembre 2026 et avril 2027
+- **Localisation** : Tunis, Tunisie
+- **Disponibilité** : PFE de 6 mois, à partir de janvier 2027
 
 ---
 
@@ -255,7 +255,7 @@ Contexte : projet universitaire de systèmes embarqués sur STM32F4 — intégra
 
 - **Title** : Ahmed Ghfiri — Ingénieur mécatronique | Systèmes embarqués, drones, robotique
 - **Description** : Portfolio d'Ahmed Ghfiri, élève ingénieur en mécatronique : drone VTOL autonome AquaWing, bras robotique 6 axes ROS 2, cartes de contrôle de vol STM32.
-- **Mots-clés** : systèmes embarqués, STM32, drones, UAV, robotique, ROS 2, FreeRTOS, mécatronique, PCB, SolidWorks, stage PFE France
+- **Mots-clés** : systèmes embarqués, STM32, drones, UAV, robotique, ROS 2, FreeRTOS, mécatronique, PCB, SolidWorks, stage PFE
 
 ---
 

@@ -278,8 +278,8 @@ const answers = {
   ].join('\n'),
 
   cv: (_kb: Knowledge, lang: Lang) => say(lang,
-    `Le CV n’est pas téléchargeable sur ce site. Vous pouvez le demander à Ahmed par e-mail (${contactInfo.email}) ou via LinkedIn : ${contactInfo.linkedin}`,
-    `The CV cannot be downloaded from this site. You can ask Ahmed for it by e-mail (${contactInfo.email}) or on LinkedIn: ${contactInfo.linkedin}`),
+    `Le CV d’Ahmed est téléchargeable en PDF, dans la section Contact du site. Un CV ciblé par domaine est aussi proposé dans la section Expertise.\nCV général : ${contactInfo.site}/cv/Ahmed_Ghfiri_CV_FR.pdf`,
+    `Ahmed’s résumé can be downloaded as a PDF from the Contact section of the site. A résumé tailored to each field is also available in the Expertise section.\nGeneral résumé: ${contactInfo.site}/cv/Ahmed_Ghfiri_CV_EN.pdf`),
 
   location: (kb: Knowledge, lang: Lang) => [
     `${say(lang, 'Localisation', 'Location')}${colon(lang)} ${kb.meta.localisation}.`,

@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  Activity, ArrowUpRight, Bot, ChevronDown, Cpu, Crosshair,
-  MapPin, Menu, Moon, Radio, Sun, X, Zap,
+  ArrowUpRight, ChevronDown, Download, Menu, X,
+  Activity, ArrowLeftRight, Axis3d, Bug, Cable, Camera, ClipboardList, Combine, Drone, Factory, Gauge, Globe,
+  ListChecks, Microchip, Network, PlugZap, QrCode, Rotate3d, Route, Share2, ThermometerSun, Waypoints, BrainCircuit, Car,
+  type LucideIcon,
 } from 'lucide-react'
-import { content, projectInfo, type Lang } from './i18n'
+import { content, cvUrl, expertiseCv, projectInfo, schoolLogos, type Lang } from './i18n'
 import ChatWidget from './ChatWidget'
 import Certifications from './Certifications'
 import HeroPortrait from './HeroPortrait'
+import ProjectSteps from './ProjectSteps'
 import { FRAME_COUNT, FRAME_HEIGHT, FRAME_WIDTH, frameIsReady, loadFrames } from './frames'
 
-type Theme = 'dark' | 'light'
 
 // Official marks (Simple Icons). GitHub's mark is monochrome, so it follows the text colour.
 const GitHubLogo = () => (
@@ -22,7 +24,6 @@ const WhatsAppLogo = () => (
   <svg className="contact-logo" viewBox="0 0 24 24" aria-hidden="true" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
 )
 
-const nodeIcons = [Crosshair, Cpu, Bot, Zap, Radio]
 // Full-colour brand logos in public/logos: Devicon originals, Simple Icons filled with
 // the official brand colour, or PNGs cropped from the owner's logo folder.
 // Tools without a logo keep their initial.
@@ -32,13 +33,38 @@ const toolLogos: Record<string, string> = {
   STM32: 'stmicroelectronics.svg', STM32CubeIDE: 'stmicroelectronics.svg', 'ARM Cortex-M': 'arm.svg', 'Raspberry Pi': 'raspberrypi.svg',
   ESP32: 'espressif.svg', Arduino: 'arduino.svg', FPGA: 'fpga.png', 'Intel Quartus': 'intel.svg',
   'Altium Designer': 'altiumdesigner.svg', KiCad: 'kicad.svg', LTspice: 'ltspice.svg',
-  C: 'c.svg', 'C++': 'cplusplus.svg', Python: 'python.svg', VHDL: 'vhdl.png', JavaScript: 'javascript.svg',
+  C: 'c.svg', 'C++': 'cplusplus.svg', Python: 'python.svg', VHDL: 'vhdl.png', Java: 'java.svg', 'Filtre de Kalman': 'kalman.svg', 'Kalman filter': 'kalman.svg', 'Filtre de Mahony': 'mahony.svg', 'Mahony filter': 'mahony.svg', JavaScript: 'javascript.svg',
   'RTOS / FreeRTOS': 'freertos.png', 'micro-ROS': 'ros.svg',
   OpenCV: 'opencv.svg', 'YOLO / PyTorch': 'pytorch.svg', 'ROS 2 (Humble)': 'ros.svg',
   'Siemens TIA Portal': 'tiaportal.png', PLCSIM: 'plcsim.png', FluidSIM: 'fluidsim.png',
   FastAPI: 'fastapi.svg', SQLite: 'sqlite.svg', JWT: 'jsonwebtokens.svg', Docker: 'docker.svg', Linux: 'linux.svg', Git: 'git.svg',
   HTML5: 'html5.svg', CSS3: 'css3.svg', 'PySide6 / Qt': 'qt.svg', OpenGL: 'opengl.svg',
-  Zigbee: 'zigbee.svg', MQTT: 'mqtt.svg',
+  Zigbee: 'zigbee.svg', MQTT: 'mqtt.svg', 'Node-RED': 'nodered.svg', QuestaSim: 'siemens.svg',
+}
+// Protocols, methods and concepts have no official logo: they get a matching icon instead.
+const toolIcons: Record<string, LucideIcon> = {
+  PixHawk: Drone, 'Bare metal / HAL': Microchip,
+  UART: ArrowLeftRight, SPI: Cable, I2C: Waypoints, CAN: Car, 'TCP/IP': Globe, DDS: Share2, PROFINET: Factory, PROFIBUS: Network,
+  PID: Activity,
+  'Cinématique directe et inverse': Rotate3d, 'Forward & inverse kinematics': Rotate3d,
+  'Modèle DH': Axis3d, 'DH model': Axis3d,
+  'Fusion multi-capteurs': Combine, 'Multi-sensor fusion': Combine,
+  'Navigation par waypoints': Route, 'Waypoint navigation': Route,
+  'Vision thermique': ThermometerSun, 'Thermal vision': ThermometerSun,
+  ArUco: QrCode,
+  'Calibration caméra / main-œil': Camera, 'Camera / hand-eye calibration': Camera,
+  'IA embarquée': BrainCircuit, 'Embedded AI': BrainCircuit,
+  WebSocket: PlugZap,
+  'Debug sur cible (SWD)': Bug, 'On-target debugging (SWD)': Bug,
+  'Bancs d’essais': Gauge, 'Test benches': Gauge,
+  'Plans d’essais': ClipboardList, 'Test plans': ClipboardList,
+  'Tests unitaires': ListChecks, 'Unit testing': ListChecks,
+}
+function ToolMark({ tool }: { tool: string }) {
+  if (toolLogos[tool]) return <span className="badge-logo"><img src={`/logos/${toolLogos[tool]}`} alt="" height={18} loading="lazy" /></span>
+  const Icon = toolIcons[tool]
+  if (Icon) return <span className="badge-logo badge-icon" aria-hidden="true"><Icon size={17} strokeWidth={2.2} /></span>
+  return <span className="badge-mark" aria-hidden="true">{tool.slice(0, 1)}</span>
 }
 const navIds = ['home', 'about', 'expertise', 'projects', 'experience', 'education', 'certifications', 'contact'] as const
 
@@ -169,11 +195,9 @@ function ScrollBackground() {
 
 function App() {
   const [lang, setLang] = useState<Lang>(() => readStored('ag-lang', ['fr', 'en'] as const, 'fr'))
-  const [theme, setTheme] = useState<Theme>(() => readStored('ag-theme', ['dark', 'light'] as const, 'dark'))
   const [openSkill, setOpenSkill] = useState(0)
   const [openGroups, setOpenGroups] = useState<number[]>([])
   const toggleGroup = (i: number) => setOpenGroups(g => g.includes(i) ? g.filter(x => x !== i) : [...g, i])
-  const [activeNode, setActiveNode] = useState(1)
   const [activeSection, setActiveSection] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
   const t = content[lang]
@@ -202,9 +226,8 @@ function App() {
   }, [lang, t.title])
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    store('ag-theme', theme)
-  }, [theme])
+    document.documentElement.dataset.theme = 'dark'
+  }, [])
 
   useEffect(() => {
     const els = navIds.map(id => document.getElementById(id)).filter((el): el is HTMLElement => !!el)
@@ -215,8 +238,6 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
-  const node = t.system.nodes[activeNode]
-  const themeLabel = theme === 'dark' ? t.ui.toLight : t.ui.toDark
 
   return (
     <div className="app">
@@ -225,7 +246,6 @@ function App() {
         <nav>{navIds.map(id => <a key={id} href={`#${id}`} className={activeSection === id ? 'active' : ''}>{t.nav[id]}</a>)}</nav>
         <div className="topbar-actions">
           <button type="button" className="icon-toggle" onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} aria-label={t.ui.switchLang} title={t.ui.switchLang}>{lang === 'fr' ? 'EN' : 'FR'}</button>
-          <button type="button" className="icon-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={themeLabel} title={themeLabel}>{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button>
           <button type="button" className="icon-toggle menu-toggle" onClick={() => setMenuOpen(o => !o)} aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? t.ui.closeMenu : t.ui.openMenu} title={menuOpen ? t.ui.closeMenu : t.ui.openMenu}>{menuOpen ? <X size={18} /> : <Menu size={18} />}</button>
         </div>
       </header>
@@ -251,17 +271,16 @@ function App() {
           <div className="about-content">
             <p className="display-copy">{t.about.displayPre}<span>{t.about.displayHighlight}</span><br />{t.about.displayLine2}</p>
             <div className="about-intro">{t.about.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
-            <div className="signature">Ahmed Ghfiri <span>{t.about.signatureRole}</span></div>
+            <div className="signature">Ahmed Ghfiri</div>
           </div>
         </section>
-        <section id="expertise" className="section-wrap"><div className="section-heading"><h2>{t.expertise.titleA}<br /><span>{t.expertise.titleB}</span></h2></div><div className="skill-list">{t.expertise.items.map(([title, desc], i) => <button className={`skill-row ${openSkill === i ? 'is-open' : ''}`} key={i} onClick={() => setOpenSkill(openSkill === i ? -1 : i)}><span className="skill-number">{String(i + 1).padStart(2, '0')}</span><span className="skill-title">{title}</span><span className="skill-desc">{desc}</span><ChevronDown className="skill-chevron" size={18} /></button>)}</div></section>
-        <section className="section-wrap system-section"><div className="section-heading split-heading"><div><h2>{t.system.titleA}<br /><span>{t.system.titleB}</span></h2></div><p className="heading-note">{t.system.note}</p></div><div className="system-map"><div className="node-rail">{t.system.nodes.map((n, i) => { const Icon = nodeIcons[i]; return <button key={i} className={`system-node ${activeNode === i ? 'active' : ''}`} onClick={() => setActiveNode(i)}><span className="node-icon"><Icon size={18} /></span><span><strong>{n.title}</strong></span>{i < t.system.nodes.length - 1 && <span className="node-connector" />}</button> })}</div><div className="node-detail"><div className="detail-top"><Activity size={17} /></div><h3>{node.title}</h3><p>{node.detail}</p><div className="metric-list">{node.metrics.map(metric => <div key={metric}><span className="live-dot" />{metric}</div>)}</div></div></div></section>
-        <section id="projects" className="section-wrap projects-section"><div className="section-heading"><h2>{t.projects.titleA}<br /><span>{t.projects.titleB}</span></h2></div><div className="projects-list">{projectInfo.map((info, i) => { const p = t.projects.items[i]; const title = info.title[lang]; return <article className="project-card" key={info.number}><div className="project-index">{info.number}</div><div className="project-main"><div className="project-meta">{p.meta}</div><h3>{title}</h3><h4>{p.subtitle}</h4><p>{p.description}</p><div className="tag-list">{p.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>{info.link && <a className="project-link" href={info.link} target="_blank" rel="noreferrer" aria-label={`${t.projects.view} ${title}`}><ArrowUpRight size={20} /></a>}</article> })}</div></section>
+        <section id="expertise" className="section-wrap"><div className="section-heading"><h2>{t.expertise.titleA}<br /><span>{t.expertise.titleB}</span></h2></div><div className="skill-list">{t.expertise.items.map(([title, desc], i) => { const open = openSkill === i; const cv = expertiseCv[i]; return <div className={`skill-item ${open ? 'is-open' : ''}`} key={i}><button className={`skill-row ${open ? 'is-open' : ''}`} aria-expanded={open} onClick={() => setOpenSkill(open ? -1 : i)}><span className="skill-number">{String(i + 1).padStart(2, '0')}</span><span className="skill-title">{title}</span><span className="skill-desc">{desc}</span><ChevronDown className="skill-chevron" size={18} /></button>{open && cv && <div className="skill-cv"><a className="cv-link" href={cvUrl(lang, cv)} download><Download size={15} /> {t.cv.targeted}</a></div>}</div> })}</div></section>
+        <section id="projects" className="section-wrap projects-section"><div className="section-heading"><h2>{t.projects.titleA}<br /><span>{t.projects.titleB}</span></h2></div><div className="projects-list">{projectInfo.map((info, i) => { const p = t.projects.items[i]; const title = info.title[lang]; return <article className="project-card" key={info.number}><div className="project-index">{info.number}</div><div className="project-main"><div className="project-meta">{p.meta}</div><h3>{title}</h3><h4>{p.subtitle}</h4><p>{p.description}</p><div className="tag-list">{p.tags.map(tag => <span key={tag}>{tag}</span>)}</div><ProjectSteps steps={p.steps} label={t.projects.method} /></div>{info.link && <a className="project-link" href={info.link} target="_blank" rel="noreferrer" aria-label={`${t.projects.view} ${title}`}><ArrowUpRight size={20} /></a>}</article> })}</div></section>
         <section id="experience" className="section-wrap experience-section"><div className="timeline">{t.experience.items.map(item => <div className="timeline-row" key={item.year + item.role}><span className="tl-year">{item.year}</span><strong>{item.role}</strong><p>{item.meta.join(' · ')}</p><p className="tl-desc">{item.desc}</p></div>)}</div></section>
-        <section id="education" className="section-wrap education-section"><div className="education-grid"><div><h3>{t.education.formation}</h3><div className="timeline">{t.education.formationItems.map(item => <div className="timeline-row" key={item[0] + item[1]}><span className="tl-year">{item[0]}</span><strong>{item[1]}</strong><p>{item[2]}</p>{item[3] && <small>{item[3]}</small>}</div>)}</div></div><div><h3>{t.education.engagement}</h3><div className="engage-grid">{t.education.engagementItems.map(([name, period, role]) => <div className="engage-card" key={name}><strong>{name}</strong>{period && <span className="engage-period">{period}</span>}<p>{role}</p></div>)}</div></div></div></section>
+        <section id="education" className="section-wrap education-section"><div className="education-grid"><div><h3>{t.education.formation}</h3><div className="timeline">{t.education.formationItems.map((item, i) => { const logo = schoolLogos[i]; return <div className={`timeline-row ${logo ? 'school-row' : ''}`} key={item[0] + item[1]}><span className="tl-year">{item[0]}</span>{logo && <span className="school-logo"><img src={`/schools/${logo.file}`} alt={`Logo ${item[1]}`} width={logo.width} height={logo.height} loading="lazy" decoding="async" /></span>}<strong>{item[1]}</strong><p>{item[2]}</p>{item[3] && <small>{item[3]}</small>}</div> })}</div></div><div><h3>{t.education.engagement}</h3><div className="engage-grid">{t.education.engagementItems.map(([name, period, role]) => <div className="engage-card" key={name}><strong>{name}</strong>{period && <span className="engage-period">{period}</span>}<p>{role}</p></div>)}</div></div></div></section>
         <section id="certifications" className="section-wrap"><div className="section-heading"><h2>{t.certifications.titleA}<br /><span>{t.certifications.titleB}</span></h2></div><Certifications labels={t.certifications} /></section>
-        <section className="section-wrap stack-section"><div className="section-heading"><h2>{t.stack.titleA}<br /><span>{t.stack.titleB}</span></h2></div><div className="stack-grid">{t.stack.groups.map((group, gi) => { const open = openGroups.includes(gi); return <div className={`stack-group${open ? ' is-open' : ''}`} key={gi}><button type="button" className="stack-toggle" aria-expanded={open} aria-controls={`stack-panel-${gi}`} onClick={() => toggleGroup(gi)}><span className="stack-title">{group.name}</span><span className="stack-count">{group.tools.length} {t.stack.toolsWord}</span><span className="stack-arrow" aria-hidden="true"><ChevronDown size={20} /></span></button><div className="stack-panel" id={`stack-panel-${gi}`}><div className="stack-panel-inner" inert={!open}><div className="stack-badges">{group.tools.map(tool => <span className="stack-badge" key={tool}>{toolLogos[tool] ? <span className="badge-logo"><img src={`/logos/${toolLogos[tool]}`} alt="" height={18} loading="lazy" /></span> : <span className="badge-mark" aria-hidden="true">{tool.slice(0, 1)}</span>}{tool}</span>)}</div></div></div></div> })}</div></section>
-        <section id="contact" className="section-wrap contact-section"><div className="contact-content"><h2>{t.contact.titleA}<br /><span>{t.contact.titleB}</span></h2><p className="contact-lead">{t.contact.lead}</p><a className="contact-email" href="mailto:ahmedghfiri1@gmail.com">ahmedghfiri1@gmail.com <ArrowUpRight size={20} /></a><div className="contact-meta"><a href="https://wa.me/21650822198" target="_blank" rel="noreferrer"><WhatsAppLogo /> +216 50 822 198</a><span><MapPin size={16} /> {t.contact.location}</span><a href="https://github.com/Ahmedmecatronique" target="_blank" rel="noreferrer"><GitHubLogo /> github.com/AhmedMecatronique</a><a href="https://www.linkedin.com/in/ahmed-ghfiri-63baa0298/" target="_blank" rel="noreferrer"><LinkedInLogo /> LinkedIn</a></div><div className="contact-languages">{t.contact.languages}</div></div></section>
+        <section className="section-wrap stack-section"><div className="section-heading"><h2>{t.stack.titleA}<br /><span>{t.stack.titleB}</span></h2></div><div className="stack-grid">{t.stack.groups.map((group, gi) => { const open = openGroups.includes(gi); return <div className={`stack-group${open ? ' is-open' : ''}`} key={gi}><button type="button" className="stack-toggle" aria-expanded={open} aria-controls={`stack-panel-${gi}`} onClick={() => toggleGroup(gi)}><span className="stack-title">{group.name}</span><span className="stack-count">{group.tools.length} {t.stack.toolsWord}</span><span className="stack-arrow" aria-hidden="true"><ChevronDown size={20} /></span></button><div className="stack-panel" id={`stack-panel-${gi}`}><div className="stack-panel-inner" inert={!open}><div className="stack-badges">{group.tools.map(tool => <span className="stack-badge" key={tool}><ToolMark tool={tool} />{tool}</span>)}</div></div></div></div> })}</div></section>
+        <section id="contact" className="section-wrap contact-section"><div className="contact-content"><h2>{t.contact.titleA}<br /><span>{t.contact.titleB}</span></h2><p className="contact-lead">{t.contact.lead}</p><a className="contact-email" href="mailto:ahmedghfiri1@gmail.com">ahmedghfiri1@gmail.com <ArrowUpRight size={20} /></a><div className="contact-meta"><a href="https://wa.me/21650822198" target="_blank" rel="noreferrer"><WhatsAppLogo /> +216 50 822 198</a><a href="https://github.com/Ahmedmecatronique" target="_blank" rel="noreferrer"><GitHubLogo /> github.com/AhmedMecatronique</a><a href="https://www.linkedin.com/in/ahmed-ghfiri-63baa0298/" target="_blank" rel="noreferrer"><LinkedInLogo /> LinkedIn</a></div><div className="contact-languages">{t.contact.languages}</div><div className="contact-cv"><a className="hero-button primary" href={cvUrl(lang)} download><Download size={17} /> {t.cv.general}</a></div></div></section>
       </main>
       <footer><span>{t.footer.text}</span></footer>
       <ChatWidget lang={lang} />

@@ -38,8 +38,10 @@ systèmes embarqués, robotique, drones et automatisation.
 - **Responsive** : menu hamburger plein écran, mise en page sur une colonne sur téléphone,
   deux colonnes sur tablette.
 - **Stack technique** en menus dépliables, avec les logos officiels en couleur.
-- **Sections** : À propos, Expertise, Système AquaWing (schéma interactif), Projets,
-  Expérience, Formation & engagement, Certifications, Stack technique, Contact.
+- **Sections** : À propos, Expertise, Projets, Expérience, Formation & engagement,
+  Certifications, Stack technique, Contact.
+- **Méthode de résolution** : sous chaque projet, un schéma interactif des étapes suivies
+  (conception, simulation, firmware, essais…). Un clic sur une étape affiche son détail.
 - **Contact** : e-mail, WhatsApp, GitHub et LinkedIn cliquables.
 - **Assistant (chatbot)** : bouton « Une question ? » en bas à droite, qui répond aux
   recruteurs en français ou en anglais à partir du contenu du portfolio.
@@ -63,7 +65,9 @@ systèmes embarqués, robotique, drones et automatisation.
 │   └── chat.ts             Fonction Vercel du chatbot (connexion optionnelle à une IA)
 ├── public/
 │   ├── frames/             240 images du fond animé (frame_001.jpg … frame_240.jpg)
-│   └── logos/              Logos des outils de la section Stack technique
+│   ├── logos/              Logos des outils de la section Stack technique
+│   ├── schools/            Logos des écoles de la section Formation
+│   └── cv/                 CV en PDF : général + un par domaine, en français et en anglais
 ├── src/
 │   ├── main.tsx            Point d'entrée : intro + site + statistiques Vercel
 │   ├── App.tsx             Structure de toutes les sections du site
@@ -116,11 +120,12 @@ Pour changer un texte, modifie-le **dans les deux blocs**.
 |---|---|
 | Accueil (titre, accroche) | `hero` |
 | À propos | `about` |
-| Expertise | `expertise` |
-| Système AquaWing | `system` |
+| Expertise | `expertise` (+ CV ciblé de chaque ligne dans `expertiseCv`, en haut de `i18n.ts`, même ordre que `expertise.items`) |
+| Boutons de téléchargement des CV | `cv` (textes) ; fichiers dans `public/cv/` : `Ahmed_Ghfiri_CV_FR.pdf` et `_EN.pdf` (général, section Contact), `Ahmed_Ghfiri_CV_<Domaine>_FR.pdf` et `_EN.pdf` (ciblés, section Expertise). Pour mettre un CV à jour, remplace le PDF en gardant le même nom. |
 | Projets | `projects` (+ titres et liens GitHub dans `projectInfo`, en haut de `i18n.ts`) |
+| Étapes de la méthode d'un projet | `projects.items[n].steps` : `icon`, `title`, `detail`, `points` (icônes disponibles : type `StepIcon` dans `i18n.ts`, dessin dans `src/ProjectSteps.tsx`) |
 | Expérience | `experience` |
-| Formation & engagement | `education` |
+| Formation & engagement | `education` (+ logos des écoles dans `schoolLogos`, en haut de `i18n.ts`, même ordre que `formationItems` ; images dans `public/schools/`) |
 | Certifications | `certifications` |
 | Stack technique | `stack` |
 | Contact | `contact` |
@@ -139,8 +144,8 @@ Pour changer un texte, modifie-le **dans les deux blocs**.
 
 ### Ajouter l'image d'un certificat
 
-La section Certifications affiche une miniature par certificat ; au survol, l'image apparaît
-en grand à droite, et un clic l'ouvre en plein écran. Seules des images sont publiées,
+La section Certifications affiche une miniature par certificat ; un clic l'ouvre en plein
+écran. Seules des images sont publiées,
 jamais les PDF.
 
 1. Mets deux images dans `public/certificates/` : `nom.webp` (environ 1600 px de large) et
@@ -201,19 +206,17 @@ Il fonctionne de deux façons :
 | Mode | Quand | Comment |
 |---|---|---|
 | Réponses intégrées | Par défaut, sans rien configurer | `src/chat/localAnswers.ts` reconnaît le sujet de la question par mots-clés (une faute de frappe est tolérée) ; sinon il cherche les mots de la question dans toute la base de données. Gratuit, instantané, rien n'est envoyé à un serveur. |
-| IA | Si `CHAT_API_KEY` est définie sur Vercel | `api/chat.ts` envoie la question et la base de données à un modèle d'IA. Si l'IA ne répond pas, les réponses intégrées prennent le relais. |
+| IA | Si `ANTHROPIC_API_KEY` est définie sur Vercel | `api/chat.ts` envoie la question et la base de données à **Claude Haiku 5.5** (API Anthropic). Il répond seulement avec les informations du site ; sinon il donne l'e-mail, le WhatsApp et le LinkedIn d'Ahmed. Si l'IA ne répond pas, les réponses intégrées prennent le relais. |
 
 ### Activer l'IA (optionnel)
 
-1. Crée une clé chez un fournisseur compatible avec l'API OpenAI (Groq, Google Gemini,
-   OpenAI, Mistral…).
+1. Crée une clé sur [console.anthropic.com](https://console.anthropic.com) → *API Keys*.
+   Fixe aussi un **plafond de dépenses mensuel** (*Settings* → *Limits*) pour ne jamais payer plus que prévu.
 2. Sur Vercel : projet → *Settings* → *Environment Variables*, ajoute :
 
    | Variable | Valeur |
    |---|---|
-   | `CHAT_API_KEY` | la clé secrète (obligatoire) |
-   | `CHAT_API_URL` | l'URL « chat completions » du fournisseur (facultatif) |
-   | `CHAT_MODEL` | l'identifiant du modèle chez ce fournisseur (facultatif) |
+   | `ANTHROPIC_API_KEY` | la clé secrète (obligatoire) |
 
 3. Redéploie le site (*Deployments* → *Redeploy*).
 

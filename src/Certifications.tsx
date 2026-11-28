@@ -8,9 +8,7 @@ const picture = (name: string) => `/certificates/${name}.webp`
 const thumbnail = (name: string) => `/certificates/${name}-thumb.webp`
 
 export default function Certifications({ labels }: { labels: Content['certifications'] }) {
-  // Row under the pointer (or keyboard focus): its certificate is previewed beside the list.
-  const [previewed, setPreviewed] = useState<number | null>(null)
-  // Row whose certificate is opened full screen.
+  // Row whose certificate is opened full screen. A certificate only shows in large after a click.
   const [opened, setOpened] = useState<number | null>(null)
   const closeButton = useRef<HTMLButtonElement | null>(null)
   const openedFrom = useRef<HTMLButtonElement | null>(null)
@@ -30,19 +28,13 @@ export default function Certifications({ labels }: { labels: Content['certificat
     }
   }, [opened])
 
-  const previewedImage = previewed === null ? undefined : labels.items[previewed]?.[4]
   const openedItem = opened === null ? undefined : labels.items[opened]
 
   return (
     <>
       <div className="timeline">
         {labels.items.map(([date, name, issuerAndType, extra, image], index) => (
-          <div
-            className={`timeline-row${image ? ' cert-row' : ''}`}
-            key={date + name}
-            onMouseEnter={image ? () => setPreviewed(index) : undefined}
-            onMouseLeave={image ? () => setPreviewed(null) : undefined}
-          >
+          <div className={`timeline-row${image ? ' cert-row' : ''}`} key={date + name}>
             <span className="tl-year">{date}</span>
             <strong>{name}</strong>
             <p>{issuerAndType}</p>
@@ -52,8 +44,6 @@ export default function Certifications({ labels }: { labels: Content['certificat
                 type="button"
                 className="cert-thumb"
                 onClick={event => { openedFrom.current = event.currentTarget; setOpened(index) }}
-                onFocus={() => setPreviewed(index)}
-                onBlur={() => setPreviewed(null)}
                 aria-label={`${labels.view} : ${name}`}
                 title={labels.view}
               >
@@ -63,13 +53,6 @@ export default function Certifications({ labels }: { labels: Content['certificat
           </div>
         ))}
       </div>
-
-      {/* Shown by CSS on wide screens with a mouse only; elsewhere a tap opens the full view. */}
-      {previewedImage && opened === null && (
-        <div className="cert-preview" aria-hidden="true">
-          <img src={picture(previewedImage)} alt="" />
-        </div>
-      )}
 
       {openedItem?.[4] && (
         <div className="cert-lightbox" role="dialog" aria-modal="true" aria-label={openedItem[1]} onClick={() => setOpened(null)}>

@@ -11,7 +11,7 @@ const REQUEST_TIMEOUT_MS = 25_000
 // Short pause before a built-in answer, so the typing indicator is visible.
 const LOCAL_ANSWER_DELAY_MS = 450
 
-// The AI endpoint (api/chat.ts) only answers when CHAT_API_KEY is set on Vercel.
+// The AI endpoint (api/chat.ts) only answers when ANTHROPIC_API_KEY is set on Vercel.
 // Once it reports that it is not available (204 = no key configured), built-in
 // answers are used for the rest of the visit instead of calling it every time.
 let aiEndpointAvailable = true

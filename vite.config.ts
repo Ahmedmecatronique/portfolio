@@ -41,9 +41,9 @@ function devChatApi(): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  // Makes CHAT_API_KEY, CHAT_API_URL and CHAT_MODEL from .env.local visible to
+  // Makes ANTHROPIC_API_KEY from .env.local visible to
   // api/chat.ts in development. They are never sent to the browser.
-  const chatEnv = loadEnv(mode, process.cwd(), 'CHAT_')
+  const chatEnv = loadEnv(mode, process.cwd(), 'ANTHROPIC_')
   for (const [name, value] of Object.entries(chatEnv)) process.env[name] ??= value
 
   return {
