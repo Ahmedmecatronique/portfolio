@@ -7,7 +7,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { buildProfileText, contactInfo } from '../src/chat/profile'
 import type { Lang } from '../src/i18n'
 
-export const config = { runtime: 'edge' }
+// Runs on Vercel's Node.js runtime: the Anthropic SDK needs modules the Edge runtime lacks.
 
 const MODEL = 'claude-haiku-5-5'
 
@@ -94,7 +94,7 @@ function systemPrompt(lang: Lang): string {
   ].join('\n')
 }
 
-export default async function handler(request: Request): Promise<Response> {
+async function handler(request: Request): Promise<Response> {
   if (request.method !== 'POST') return json(405, { error: 'method_not_allowed' })
   if (!isSameOrigin(request)) return json(403, { error: 'forbidden' })
 
@@ -143,3 +143,6 @@ export default async function handler(request: Request): Promise<Response> {
     return json(502, { error: 'upstream_error' })
   }
 }
+
+// Web-standard export: Vercel calls fetch(request) and sends back the Response.
+export default { fetch: handler }

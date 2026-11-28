@@ -24,8 +24,8 @@ function devChatApi(): Plugin {
             body: hasBody ? Buffer.concat(chunks) : undefined,
           })
 
-          const { default: handler } = await server.ssrLoadModule('/api/chat.ts')
-          const response: Response = await handler(request)
+          const { default: chatApi } = await server.ssrLoadModule('/api/chat.ts')
+          const response: Response = await chatApi.fetch(request)
           res.statusCode = response.status
           response.headers.forEach((value, name) => res.setHeader(name, value))
           res.end(await response.text())
