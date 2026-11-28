@@ -310,33 +310,34 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: c
 .splash-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; filter: brightness(.55) blur(0); transform: scale(1); transition: opacity .6s ease; }
 .splash-novideo .splash-video { opacity: 0; }
 .splash-ending .splash-video { opacity: 0; filter: brightness(.55) blur(18px); transform: scale(1.06); transition: opacity 2.2s var(--ease-smooth), filter 2.2s var(--ease-smooth), transform 2.2s var(--ease-smooth); }
-.splash-word { position: relative; z-index: 2; width: min(80vw, 480px); height: auto; overflow: visible; display: block; transition: opacity .8s ease; }
+.splash-word { position: relative; z-index: 2; width: min(88vw, 680px); height: auto; overflow: visible; display: block; transition: opacity .8s ease; }
 .splash-ending .splash-word { opacity: 0; }
+/* "welcome" is written by hand in the site's gradient, then filled and lit up. */
 .splash-word text {
   font-family: var(--font-script);
-  font-size: 130px;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2;
+  font-size: 215px;
+  fill: url(#splash-gradient);
+  fill-opacity: 0;
+  stroke: url(#splash-gradient);
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 1450;
-  stroke-dashoffset: 1450;
+  stroke-dasharray: 3800;
+  stroke-dashoffset: 3800;
 }
 .splash-ready .splash-word text {
   animation:
-    splash-draw 1.85s cubic-bezier(.65,0,.35,1) forwards,
-    splash-fill .6s ease 1.85s forwards,
-    splash-glow 1.3s ease 2.1s;
+    splash-draw 2.2s cubic-bezier(.65,0,.35,1) forwards,
+    splash-fill .7s ease 2s forwards,
+    splash-glow 1.6s ease 2.4s;
 }
 @keyframes splash-draw { to { stroke-dashoffset: 0; } }
-@keyframes splash-fill { to { fill: #fff; } }
+@keyframes splash-fill { to { fill-opacity: 1; } }
 @keyframes splash-glow {
-  0%, 100% { filter: drop-shadow(0 0 0 rgba(255,255,255,0)); transform: scale(1); }
-  50% { filter: drop-shadow(0 0 22px rgba(255,255,255,.6)); transform: scale(1.04); }
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(46, 200, 214, 0)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 26px rgba(46, 200, 214, .65)) drop-shadow(0 0 48px rgba(227, 168, 58, .35)); transform: scale(1.05); }
 }
-@media (prefers-reduced-motion: reduce) { .splash.splash-ready .splash-word text { animation: none; stroke-dashoffset: 0; fill: #fff; } }
-@media (max-width: 520px) { .splash-word text { font-size: 96px; } }
+@media (prefers-reduced-motion: reduce) { .splash.splash-ready .splash-word text { animation: none; stroke-dashoffset: 0; fill-opacity: 1; } }
 
 /* ===== Photo background ===== */
 .bg-sequence-canvas { position: fixed; inset: 0; z-index: 0; width: 100vw; height: 100vh; object-fit: cover; transform-origin: center; display: block; filter: brightness(1.35) contrast(1.03); will-change: transform;

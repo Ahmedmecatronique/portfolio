@@ -3,9 +3,9 @@
 Portfolio personnel d'**Ahmed Ghfiri**, élève ingénieur en mécatronique à ESPRIT (Tunis) :
 systèmes embarqués, robotique, drones et automatisation.
 
-**Site en ligne : [ahmedghfiri.vercel.app](https://ahmedghfiri.vercel.app)**
+**Site en ligne : [www.ahmedghfiri.com](https://www.ahmedghfiri.com)**
 
-[![Déployé sur Vercel](https://img.shields.io/badge/déployé%20sur-Vercel-000?logo=vercel)](https://ahmedghfiri.vercel.app)
+[![Déployé sur Vercel](https://img.shields.io/badge/déployé%20sur-Vercel-000?logo=vercel)](https://www.ahmedghfiri.com)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
@@ -250,7 +250,7 @@ git push
 
 ## Déploiement Vercel
 
-- **Adresse du site** : https://ahmedghfiri.vercel.app
+- **Adresse du site** : https://www.ahmedghfiri.com
 - **Dépôt GitHub** : https://github.com/Ahmedmecatronique/portfolio
 - **Réglages Vercel** (détectés automatiquement) :
 
@@ -289,4 +289,4 @@ comptées, pas celles de `localhost`.
 - **WhatsApp** : [+216 50 822 198](https://wa.me/21650822198)
 - **LinkedIn** : [ahmed-ghfiri](https://www.linkedin.com/in/ahmed-ghfiri-63baa0298/)
 - **GitHub** : [Ahmedmecatronique](https://github.com/Ahmedmecatronique)
-- **Site** : [ahmedghfiri.vercel.app](https://ahmedghfiri.vercel.app)
+- **Site** : [www.ahmedghfiri.com](https://www.ahmedghfiri.com)

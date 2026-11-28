@@ -11,7 +11,7 @@ export const contactInfo = {
   whatsappUrl: 'https://wa.me/21650822198',
   github: 'https://github.com/Ahmedmecatronique',
   linkedin: 'https://www.linkedin.com/in/ahmed-ghfiri-63baa0298/',
-  site: 'https://ahmedghfiri.vercel.app',
+  site: 'https://www.ahmedghfiri.com',
 }
 
 /** Everything the AI model is allowed to know about Ahmed. */

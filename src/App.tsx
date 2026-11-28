@@ -195,7 +195,7 @@ function ScrollBackground() {
 
 function App() {
   const [lang, setLang] = useState<Lang>(() => readStored('ag-lang', ['fr', 'en'] as const, 'fr'))
-  const [openSkill, setOpenSkill] = useState(0)
+  const [openSkill, setOpenSkill] = useState(-1)
   const [openGroups, setOpenGroups] = useState<number[]>([])
   const toggleGroup = (i: number) => setOpenGroups(g => g.includes(i) ? g.filter(x => x !== i) : [...g, i])
   const [activeSection, setActiveSection] = useState('home')

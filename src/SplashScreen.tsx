@@ -11,7 +11,7 @@ const SESSION_KEY = 'ag-splash-shown'
 const ENDING_LEAD_S = 2.4
 const FADE_MS = 1400
 // If playback hasn't started by then (slow mobile network, or autoplay blocked
-// e.g. iPhone Low Power Mode), run the hello animation over the poster frame
+// e.g. iPhone Low Power Mode), run the welcome animation over the poster frame
 // instead, so the visitor never waits on a black screen.
 const READY_FALLBACK_MS = 2500
 const NO_VIDEO_DURATION_MS = 3600
@@ -114,8 +114,16 @@ export default function SplashScreen() {
           onError={onError}
         />
       </div>
-      <svg className="splash-word" viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" aria-label="hello">
-        <text x="50%" y="60%" textAnchor="middle">hello</text>
+      <svg className="splash-word" viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg" aria-label="welcome">
+        {/* The site's teal → gold gradient, drawn as a stroke then filled. */}
+        <defs>
+          <linearGradient id="splash-gradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#2ec8d6" />
+            <stop offset="55%" stopColor="#7cc7a0" />
+            <stop offset="100%" stopColor="#e3a83a" />
+          </linearGradient>
+        </defs>
+        <text x="50%" y="62%" textAnchor="middle">welcome</text>
       </svg>
     </div>
   )
