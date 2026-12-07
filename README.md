@@ -282,6 +282,15 @@ comptées, pas celles de `localhost`.
   elles servent uniquement à indiquer les outils maîtrisés.
 - **Polices** : Manrope, DM Mono et Alex Brush, via [Google Fonts](https://fonts.google.com).
 - **Photos et vidéo** : © Ahmed Ghfiri.
+- **Modèles 3D** (`public/projects/*/*.glb`) : conçus par Ahmed Ghfiri dans SOLIDWORKS. Le bras
+  contient des vis CHC ISO 4762 issues de [FreeCAD-library](https://github.com/FreeCAD/FreeCAD-library)
+  (licence [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)) ; modifications : filetage taillé
+  dans SOLIDWORKS, maillage simplifié et recoloré. Les goupilles viennent de normtorial.com. Les
+  roulements et le presse-étoupe téléchargés ne sont pas inclus (licences).
+  Le drone du projet « Flotte multi-drones » est le **Holybro X500 V1** : modèle CAO du fabricant
+  (téléchargé), et non une conception d'Ahmed Ghfiri ; maillage simplifié et recoloré.
+- **Viewer 3D** : [model-viewer](https://modelviewer.dev) (Apache 2.0) et le décodeur
+  [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT), servi depuis `public/vendor`.
 
 ## Contact
 

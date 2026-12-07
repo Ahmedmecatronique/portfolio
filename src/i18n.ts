@@ -31,11 +31,27 @@ export const schoolLogos: { file: string; width: number; height: number }[] = [
   { file: 'lycee-tabarka.webp', width: 536, height: 353 },
 ]
 
-export const projectInfo: { number: string; title: Record<Lang, string>; link?: string }[] = [
-  { number: '01', title: { fr: 'AquaWing', en: 'AquaWing' }, link: 'https://github.com/Ahmedmecatronique/AquaWing' },
-  { number: '02', title: { fr: 'Bras manipulateur 6 axes', en: '6-axis robotic arm' }, link: 'https://github.com/Ahmedmecatronique/robot-6-axe-ros' },
-  { number: '03', title: { fr: 'Flotte multi-drones', en: 'Multi-drone fleet' } },
-  { number: '04', title: { fr: 'Machine d’irradiation', en: 'Irradiation machine' } },
+// Interactive 3D model shown beside a project: GLB in public/projects/, camera
+// angle for model-viewer ("theta phi radius") and alt text.
+export type Model3DInfo = { src: string; orbit: string; alt: Record<Lang, string> }
+
+export const projectInfo: { number: string; title: Record<Lang, string>; link?: string; model3d?: Model3DInfo }[] = [
+  { number: '01', title: { fr: 'AquaWing', en: 'AquaWing' }, link: 'https://github.com/Ahmedmecatronique/AquaWing', model3d: {
+    src: '/projects/aquawing/aquawing.glb', orbit: '35deg 65deg 105%',
+    alt: { fr: 'Modèle 3D du drone AquaWing', en: '3D model of the AquaWing drone' },
+  } },
+  { number: '02', title: { fr: 'Bras manipulateur 6 axes', en: '6-axis robotic arm' }, link: 'https://github.com/Ahmedmecatronique/robot-6-axe-ros', model3d: {
+    src: '/projects/bras6axe/bras6axe.glb', orbit: '-30deg 75deg 105%',
+    alt: { fr: 'Modèle 3D du bras manipulateur 6 axes', en: '3D model of the 6-axis robotic arm' },
+  } },
+  { number: '03', title: { fr: 'Flotte multi-drones', en: 'Multi-drone fleet' }, model3d: {
+    src: '/projects/flotte/x500.glb', orbit: '35deg 65deg 105%',
+    alt: { fr: 'Modèle 3D du drone Holybro X500 V1 (modèle du fabricant)', en: '3D model of the Holybro X500 V1 drone (manufacturer model)' },
+  } },
+  { number: '04', title: { fr: 'Machine d’irradiation', en: 'Irradiation machine' }, model3d: {
+    src: '/projects/irradiation/convoyeur.glb', orbit: '35deg 68deg 105%',
+    alt: { fr: 'Modèle 3D du convoyeur de la machine d’irradiation', en: '3D model of the irradiation machine conveyor' },
+  } },
 ]
 
 export type Content = {
@@ -113,7 +129,8 @@ export const content: Record<Lang, Content> = {
           { icon: 'integration', title: 'Intégration', detail: 'Moteurs, caméras, GPS et mécanisme de largage sont intégrés dans la cellule, avec un packaging pensé pour l’équilibre et le refroidissement.', points: ['Largage automatique d’une bouée CO2', 'Équilibre et refroidissement'] },
           { icon: 'test', title: 'Essais', detail: 'La station sol suit le vol en direct, et les résultats de simulation sont confrontés au comportement réel.', points: ['Station sol FastAPI / WebSocket', 'Télémétrie et double flux vidéo', 'Réglage des gains à distance'] },
         ] },
-        { subtitle: 'Pile de contrôle ROS 2 / STM32', meta: 'Projet personnel · 2025–2026', description: 'Architecture ROS 2 Humble de 10 nœuds (cinématique, trajectoires 100 Hz, sécurité, vision, saisie d’objet), firmware STM32 FreeRTOS + micro-ROS avec PID 1 kHz et génération de pas à 20 kHz sur 6 axes, jumeau numérique 3D et calibration caméra main-œil.', tags: ['ROS 2', 'STM32', 'FreeRTOS', 'micro-ROS', 'PySide6 / OpenGL', 'OpenCV'], steps: [
+        { subtitle: 'Pile de contrôle ROS 2 / STM32', meta: 'Projet personnel · 2025–2026', description: 'Architecture ROS 2 Humble de 10 nœuds (cinématique, trajectoires 100 Hz, sécurité, vision, saisie d’objet), firmware STM32 FreeRTOS + micro-ROS avec PID 1 kHz et génération de pas à 20 kHz sur 6 axes, jumeau numérique 3D et calibration caméra main-œil.', tags: ['SolidWorks', 'ROS 2', 'STM32', 'FreeRTOS', 'micro-ROS', 'PySide6 / OpenGL', 'OpenCV'], steps: [
+          { icon: 'design', title: 'CAO', detail: 'Le bras complet est modélisé dans SOLIDWORKS 2025 : 696 pièces, dont 460 pièces du commerce et 209 vis à filetage réel. Étude contrôlée en CAO, pas encore fabriquée.', points: ['Réducteurs cycloïdaux, sans pignons ni courroies', '8,93 kg, 0 interférence', 'Couples vérifiés par Monte-Carlo'] },
           { icon: 'model', title: 'Modèle', detail: 'Une seule source de vérité, robot.yaml, alimente l’URDF, la cinématique, la sécurité, l’IHM et le firmware.', points: ['Modèle DH, poignet sphérique', 'IK analytique, 8 configurations', 'Repli Levenberg-Marquardt'] },
           { icon: 'network', title: 'Architecture', detail: '10 nœuds ROS 2 Humble sur Raspberry Pi 4 se partagent cinématique, trajectoires, sécurité, vision et saisie.', points: ['Trajectoires quintiques à 100 Hz', 'Services, actions, QoS par flux', 'rosbag2'] },
           { icon: 'firmware', title: 'Firmware', detail: 'Un STM32 Nucleo-F446RE sous FreeRTOS et micro-ROS pilote les 6 axes.', points: ['PID 1 kHz sur encodeurs', 'Génération de pas à 20 kHz', 'Homing et watchdog'] },
@@ -267,7 +284,8 @@ export const content: Record<Lang, Content> = {
           { icon: 'integration', title: 'Integration', detail: 'Motors, cameras, GPS and the release mechanism are integrated into the airframe, with packaging designed for balance and cooling.', points: ['Automatic release of a CO2 buoy', 'Balance and cooling'] },
           { icon: 'test', title: 'Testing', detail: 'The ground station follows the flight live, and simulation results are compared with real behaviour.', points: ['FastAPI / WebSocket ground station', 'Telemetry and dual video stream', 'Remote gain tuning'] },
         ] },
-        { subtitle: 'ROS 2 / STM32 control stack', meta: 'Personal project · 2025–2026', description: 'ROS 2 Humble architecture of 10 nodes (kinematics, 100 Hz trajectories, safety, vision, object grasping), STM32 FreeRTOS + micro-ROS firmware with 1 kHz PID and 20 kHz step generation on 6 axes, 3D digital twin and hand-eye camera calibration.', tags: ['ROS 2', 'STM32', 'FreeRTOS', 'micro-ROS', 'PySide6 / OpenGL', 'OpenCV'], steps: [
+        { subtitle: 'ROS 2 / STM32 control stack', meta: 'Personal project · 2025–2026', description: 'ROS 2 Humble architecture of 10 nodes (kinematics, 100 Hz trajectories, safety, vision, object grasping), STM32 FreeRTOS + micro-ROS firmware with 1 kHz PID and 20 kHz step generation on 6 axes, 3D digital twin and hand-eye camera calibration.', tags: ['SolidWorks', 'ROS 2', 'STM32', 'FreeRTOS', 'micro-ROS', 'PySide6 / OpenGL', 'OpenCV'], steps: [
+          { icon: 'design', title: 'CAD', detail: 'The full arm is modelled in SOLIDWORKS 2025: 696 parts, including 460 off-the-shelf parts and 209 screws with real threads. A design study checked in CAD, not built yet.', points: ['Cycloidal reducers, no gears or belts', '8.93 kg, zero interference', 'Torques checked by Monte Carlo'] },
           { icon: 'model', title: 'Model', detail: 'A single source of truth, robot.yaml, feeds the URDF, kinematics, safety, HMI and firmware.', points: ['DH model, spherical wrist', 'Analytical IK, 8 configurations', 'Levenberg-Marquardt fallback'] },
           { icon: 'network', title: 'Architecture', detail: '10 ROS 2 Humble nodes on a Raspberry Pi 4 share kinematics, trajectories, safety, vision and grasping.', points: ['Quintic trajectories at 100 Hz', 'Services, actions, QoS per stream', 'rosbag2'] },
           { icon: 'firmware', title: 'Firmware', detail: 'An STM32 Nucleo-F446RE running FreeRTOS and micro-ROS drives the 6 axes.', points: ['1 kHz PID on encoders', '20 kHz step generation', 'Homing and watchdog'] },
